@@ -19,7 +19,7 @@
     {% if page.title %}
       {{ page.title }} |
     {% endif %}
-    {{ site.title }}
+    {{ site.data.site.title | escape }}
   </title>
 
   <!-- Load Javascript and CSS for Semantic UI -->
@@ -37,7 +37,7 @@
   <!-- Load a rouge theme from the sample themes in css/rouge.
        See https://benhur07b.github.io/2017/03/25/add-syntax-highlighting-to-your-jekyll-site-with-rouge.html
   -->
-  <link rel="stylesheet" type="text/css" href="{{ site.baseurl}}/css/rouge/{{ site.rouge-theme}}.css">
+  <link rel="stylesheet" type="text/css" href="{{ site.baseurl}}/css/rouge/{{ site.data.site.rouge-theme}}.css">
 
   <!-- Load MathJax if 'mathjax: true' is found in your _config.yml. -->
   {% if site.mathjax %}
