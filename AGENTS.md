@@ -8,5 +8,5 @@
 
   ```sh
   bundle exec jekyll build
-  node --test test/theme-toggle.test.js
+  node --test test/*.test.js
   ```

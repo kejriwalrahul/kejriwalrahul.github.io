@@ -31,11 +31,29 @@ this setup was added. Update the gem and lockfile together when upgrading.
 - `_includes/` and `_layouts/`: page presentation.
 - `css/stylesheet-customizations.scss`: site-specific styling.
 
+## Write a blog post
+
+Create `_posts/YYYY-MM-DD-title.md` with front matter and Markdown content:
+
+```markdown
+---
+title: My first post
+---
+
+Post content goes here.
+```
+
+Jekyll uses the date in the filename and publishes the post at
+`/blog/YYYY/MM/DD/title/`. The site does not link to blog posts yet, but
+published posts are publicly accessible by their URL. For an unpublished draft,
+use `_drafts/title.md` instead; run `bundle exec jekyll serve --drafts` to
+preview drafts locally.
+
 ## Check changes
 
 ```sh
 bundle exec jekyll build
-node --test test/theme-toggle.test.js
+node --test test/*.test.js
 ```
 
 CI runs the same build and test commands on pull requests and pushes to

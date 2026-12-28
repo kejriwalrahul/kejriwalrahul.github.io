@@ -20,4 +20,4 @@ jobs:
         with:
           node-version: 22
       - run: bundle exec jekyll build
-      - run: node --test test/theme-toggle.test.js
+      - run: node --test test/*.test.js
