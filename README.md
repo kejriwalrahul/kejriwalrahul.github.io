@@ -1,7 +1,41 @@
-# Technical Portfolio
+# Technical portfolio
 
-This repository hosts a technical portfolio built using [TechFolio](http://techfolios.github.io). 
+A Jekyll site published with GitHub Pages from the `master` branch.
 
-See the quick start guide for instructions on how to tailor the template to your own needs.
+## Preview locally
 
+Install Ruby 3.3.4 (see `.ruby-version`), Bundler and Node.js 20 or later.
+Then run:
 
+```sh
+bundle install
+bundle exec jekyll serve
+```
+
+Open the address printed by Jekyll, normally <http://127.0.0.1:4000/>.
+The server rebuilds when source files change; refresh the page to see updates.
+Stop it with Ctrl+C. Changes to `_config.yml` require a restart.
+
+The `github-pages` gem is pinned to the version used by GitHub Pages when
+this setup was added. Update the gem and lockfile together when upgrading.
+
+## Update content
+
+- `_data/bio.json`: home-page information, profile links and résumé entries.
+- `projects/`: project pages and card metadata in each file's front matter.
+- `images/`: portraits, project images and downloadable résumé PDFs.
+- `_config.yml`: site settings and selected templates.
+- `_includes/` and `_layouts/`: page presentation.
+- `css/stylesheet-customizations.scss`: site-specific styling.
+
+## Check changes
+
+```sh
+bundle exec jekyll build
+node --test test/theme-toggle.test.js
+```
+
+CI runs the same build and test commands on pull requests and pushes to
+`master`. GitHub Pages publishes `master`; opening a pull request does not
+deploy it. To review a branch before merging, run the local preview and share
+its forwarded URL when your development environment supports port forwarding.
