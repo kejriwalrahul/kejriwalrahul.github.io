@@ -78,10 +78,54 @@ body {
 .theme-toggle {
   position: fixed;
   right: 1rem;
-  bottom: 1rem;
+  top: 0.75rem;
   z-index: 1000;
-  border-radius: 999px !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18) !important;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border: 1px solid #d5dce3;
+  border-radius: 50%;
+  background: #fff;
+  color: #806000;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+
+.theme-toggle svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .bulb-glass {
+  fill: #ffdc65;
+}
+
+.site-navigation {
+  padding-right: 5rem;
+}
+
+@media (max-width: 500px) {
+  .site-navigation .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media print {
+  .theme-toggle {
+    display: none;
+  }
 }
 
 .theme-toggle:focus-visible {
@@ -208,5 +252,10 @@ html[data-theme="dark"] .ui.form textarea::placeholder {
 
 html[data-theme="dark"] .theme-toggle {
   background-color: #243342;
-  color: #e5eaf0;
+  border-color: #526476;
+  color: #c7d2de;
+}
+
+html[data-theme="dark"] .theme-toggle .bulb-glass {
+  fill: #526476;
 }

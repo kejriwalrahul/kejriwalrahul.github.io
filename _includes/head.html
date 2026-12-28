@@ -5,8 +5,13 @@
   <meta name="mobile-web-app-capable" content="yes">
 
   <script>
-    if (localStorage.getItem('theme') === 'dark') {
-      document.documentElement.dataset.theme = 'dark';
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (error) {
+      if (error.name !== 'SecurityError') throw error;
+      console.warn('Theme preference could not be read:', error);
     }
   </script>
 
