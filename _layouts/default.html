@@ -4,6 +4,11 @@
   {% include head.html %}
 
   <body>
+    <button class="ui button theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+      <i class="moon icon" aria-hidden="true"></i>
+      <span class="theme-toggle-label">Dark mode</span>
+    </button>
+
     {{ content }}
 	
 	{% if page.is_home == False %}
@@ -11,6 +16,7 @@
     {% endif %}
     {% include footer.html %}
 
+    <script src="{{ site.baseurl }}/js/theme-toggle.js"></script>
   </body>
 
 </html>

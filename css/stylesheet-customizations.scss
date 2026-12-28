@@ -74,3 +74,139 @@ body {
 .br-separator {
   display: none;
 }
+
+.theme-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18) !important;
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid #2185d0;
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background-color: #111820;
+  background-image: none;
+  color: #e5eaf0;
+}
+
+html[data-theme="dark"] a {
+  color: #82c7ff;
+}
+
+html[data-theme="dark"] a:hover {
+  color: #b2ddff;
+}
+
+html[data-theme="dark"] .icon-color {
+  color: #a9c8e3;
+}
+
+html[data-theme="dark"] .nonprintable,
+html[data-theme="dark"] .myfooter {
+  background-color: #18222d !important;
+}
+
+html[data-theme="dark"] .myfooter {
+  border-color: rgba(229, 234, 240, 0.16) !important;
+}
+
+html[data-theme="dark"] .ui.menu,
+html[data-theme="dark"] .ui.card,
+html[data-theme="dark"] .ui.cards > .card,
+html[data-theme="dark"] .ui.segment,
+html[data-theme="dark"] .ui.table,
+html[data-theme="dark"] .ui.accordion .content,
+html[data-theme="dark"] .ui.items > .item,
+html[data-theme="dark"] .ui.modal,
+html[data-theme="dark"] .ui.popup {
+  background-color: #1b2733;
+  color: #e5eaf0;
+}
+
+html[data-theme="dark"] .ui.card > .content,
+html[data-theme="dark"] .ui.cards > .card > .content,
+html[data-theme="dark"] .ui.card > .extra,
+html[data-theme="dark"] .ui.cards > .card > .extra {
+  background-color: #1b2733 !important;
+  color: #e5eaf0;
+}
+
+html[data-theme="dark"] .ui.menu .item,
+html[data-theme="dark"] .ui.header,
+html[data-theme="dark"] .ui.card > .content > .header,
+html[data-theme="dark"] .ui.cards > .card > .content > .header,
+html[data-theme="dark"] .ui.table,
+html[data-theme="dark"] .ui.table th,
+html[data-theme="dark"] .ui.table td,
+html[data-theme="dark"] .ui.accordion .title,
+html[data-theme="dark"] .ui.accordion .content,
+html[data-theme="dark"] .ui.list .list > .item,
+html[data-theme="dark"] .ui.list > .item {
+  color: #e5eaf0;
+}
+
+html[data-theme="dark"] .ui.card .meta,
+html[data-theme="dark"] .ui.cards > .card .meta,
+html[data-theme="dark"] .ui.card .description,
+html[data-theme="dark"] .ui.cards > .card .description,
+html[data-theme="dark"] .ui.header .sub.header {
+  color: #b9c6d2;
+}
+
+html[data-theme="dark"] .ui.menu .item:hover,
+html[data-theme="dark"] .ui.menu .active.item {
+  background-color: #243342;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ui.basic.button,
+html[data-theme="dark"] .ui.basic.label {
+  background: transparent !important;
+  color: #c7d2de !important;
+  box-shadow: 0 0 0 1px rgba(199, 210, 222, 0.35) inset !important;
+}
+
+html[data-theme="dark"] .ui.table td,
+html[data-theme="dark"] .ui.table th,
+html[data-theme="dark"] .ui.divider,
+html[data-theme="dark"] hr.style-six {
+  border-color: rgba(229, 234, 240, 0.16) !important;
+}
+
+html[data-theme="dark"] hr.style-eight {
+  border-color: #627386;
+  color: #c7d2de;
+}
+
+html[data-theme="dark"] hr.style-eight:after {
+  background: #111820;
+}
+
+html[data-theme="dark"] .ui.input > input,
+html[data-theme="dark"] .ui.form input,
+html[data-theme="dark"] .ui.form textarea,
+html[data-theme="dark"] .ui.selection.dropdown {
+  background-color: #18222d;
+  color: #e5eaf0;
+}
+
+html[data-theme="dark"] .ui.input > input::placeholder,
+html[data-theme="dark"] .ui.form input::placeholder,
+html[data-theme="dark"] .ui.form textarea::placeholder {
+  color: #aab7c4;
+}
+
+html[data-theme="dark"] .theme-toggle {
+  background-color: #243342;
+  color: #e5eaf0;
+}
