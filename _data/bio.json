@@ -26,6 +26,11 @@
         "network": "Stack Overflow",
         "username": "kejriwalrahul",
         "url": "https://stackoverflow.com/users/4232656/rahul-kejriwal"
+      },
+      {
+        "network": "Google Scholar",
+        "icon": "graduation",
+        "url": "https://scholar.google.com/citations?user=tTKypgIAAAAJ&hl=en"
       }
     ]
   },

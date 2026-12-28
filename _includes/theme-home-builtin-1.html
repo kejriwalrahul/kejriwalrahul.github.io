@@ -5,17 +5,17 @@
 {% assign num_essays = essay_pages.size %}
 {% assign num_projects = project_pages.size %}
 
-<div id="home-main-container" style="height: 100vh; margin-top: -3%" class="ui middle aligned grid ">
+<div id="home-main-container" class="ui middle aligned grid">
 
 	<div class="column" style="text-align: center;">
 
 		<div style="display: inline-block;">
-			<div style="position: relative; top: 75px; z-index: 1" class="ui fluid centered small circular image">
+			<div class="ui fluid centered small circular image home-portrait">
 				<img src="{{ site.data.bio.basics.picture }}">
 			</div>
 
 
-			<div style="max-width: 500px; padding-top: 75px; margin-top: 0px" class="ui fluid centered card">
+			<div style="max-width: 500px; margin-top: 0px" class="ui fluid centered card home-profile-card">
 
 				<div class="center aligned content">
 					<span class="header">{{ site.data.bio.basics.name }}</span>
@@ -49,10 +49,8 @@
 				</div>
 			</div>
 		</div>
-		<div style="max-width: 500px; margin-top: 0px; background-color: transparent; border-color: transparent; box-shadow: none;" class="ui fluid centered card">
-				<div id="links-container" class="center aligned content" style="margin: 10px;">
-					{% include home-network-links.html %}
-				</div>
-		</div>  
+		<div id="links-container">
+			{% include home-network-links.html %}
+		</div>
 	</div>
 </div>
