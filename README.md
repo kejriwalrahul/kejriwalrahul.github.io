@@ -2,6 +2,9 @@
 
 A Jekyll site published with GitHub Pages from the `master` branch.
 
+This portfolio was originally built with [TechFolio](http://techfolios.github.io).
+See the TechFolio quick-start guide for background on the template.
+
 ## Preview locally
 
 Install Ruby 3.3.4 (see `.ruby-version`), Bundler and Node.js 20 or later.
