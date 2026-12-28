@@ -66,7 +66,7 @@
         "SQL",
         "HTML",
         "CSS",
-        "...",
+        "..."
       ]
     },
     {
@@ -78,7 +78,7 @@
         "Git",
         "Linux",
         "LATEX",
-        "...",
+        "..."
       ]
     },
     {
@@ -93,7 +93,7 @@
         "Django",
         "NodeJS",
         "AngularJS",
-        "...",
+        "..."
       ]      
     }
   ],
@@ -105,7 +105,7 @@
       "startDate": "2014-08-01",
       "endDate": "2018-07-20",
       "scores": [
-        ["CGPA", "9.79"],
+        ["CGPA", "9.79"]
       ],
       "courses": [
       ]
@@ -116,7 +116,7 @@
       "endDate": "2014-08-01",
       "scores": [
         ["XII (CBSE 2014)", "97.6%"],
-        ["X (CBSE 2012)", "10/10"],
+        ["X (CBSE 2012)", "10/10"]
       ],
       "courses": [
       ]
@@ -131,7 +131,7 @@
       "endDate": "Present",
       "summary": "",
       "highlights": [
-        "Working in the Bing Translation team to power translation experiences on Bing search.",
+        "Working in the Bing Translation team to power translation experiences on Bing search."
       ]
     }
   ],
@@ -189,7 +189,7 @@
       "position": "Volunteer",
       "startDate": "Aug 2014",
       "endDate": "Apr 2015",
-      "summary": "Collaborated with NGO Deepam to provide computer education to underprivileged students in Chennai.",
+      "summary": "Collaborated with NGO Deepam to provide computer education to underprivileged students in Chennai."
     }
   ],
     "pors": [
@@ -242,7 +242,7 @@
         "Introduced a new tech event, 'Humanoids' (participants were asked to build a Biped Robot to solve an interesting problem statement).", 
         "Successfully conducted the event and received large number of participants from various regions."
       ]
-    },
+    }
   ],
   "awards": [
     {
@@ -307,6 +307,6 @@
     ["Others", [
       "Principles and Parameters of Natural Language", 
       "Decision Modelling"
-    ]],
+    ]]
   ]
 }
