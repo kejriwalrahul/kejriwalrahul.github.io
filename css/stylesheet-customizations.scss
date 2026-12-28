@@ -190,6 +190,10 @@ html[data-theme="dark"] body {
   color: #e5eaf0;
 }
 
+html[data-theme="dark"] .home-portrait img {
+  border: 2px solid #fff;
+}
+
 html[data-theme="dark"] a {
   color: #82c7ff;
 }
