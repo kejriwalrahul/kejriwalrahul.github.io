@@ -1,5 +1,3 @@
-<!-- Used by theme-home-builtin-1,2,3 -->
-
 {% for profile in site.data.bio.basics.profiles %}
    <a href="{{ profile.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ profile.network | escape }}" title="{{ profile.network | escape }}"> <i class="big {{ profile.icon | default: profile.network | downcase }} icon icon-color" aria-hidden="true"></i> </a>
 {% endfor %}

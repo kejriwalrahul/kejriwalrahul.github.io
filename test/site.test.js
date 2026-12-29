@@ -1,0 +1,48 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const test = require('node:test');
+
+const root = path.join(__dirname, '..');
+
+test('home, resume and project pages render their data', (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-site-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const source = path.join(tmp, 'source');
+  const destination = path.join(tmp, 'site');
+  fs.mkdirSync(source);
+  for (const entry of ['_config.yml', '_data', '_includes', '_layouts', 'index.html', 'bio']) {
+    fs.cpSync(path.join(root, entry), path.join(source, entry), { recursive: true });
+  }
+  const bioPath = path.join(source, '_data/bio.json');
+  const bioData = JSON.parse(fs.readFileSync(bioPath, 'utf8'));
+  bioData.basics.name = 'Test Owner';
+  fs.writeFileSync(bioPath, JSON.stringify(bioData));
+  fs.mkdirSync(path.join(source, 'projects'));
+  fs.copyFileSync(path.join(root, 'projects/index.html'), path.join(source, 'projects/index.html'));
+  fs.writeFileSync(path.join(source, 'projects/external.md'),
+    '---\nlayout: project\ntype: project\ntitle: External project\nprojecturl: https://example.com/project\ndate: 2020-01-02\n---\n');
+  fs.writeFileSync(path.join(source, 'projects/internal.md'),
+    '---\nlayout: project\ntype: project\ntitle: Internal project\ndate: 2020-01-01\n---\n');
+  fs.writeFileSync(path.join(source, 'projects/draft.md'),
+    '---\nlayout: project\ntype: project\ntitle: Hidden draft\ndraft: true\n---\n');
+
+  const result = spawnSync('bundle', [
+    'exec', 'jekyll', 'build', '--source', source, '--destination', destination
+  ], { cwd: root, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+
+  const home = fs.readFileSync(path.join(destination, 'index.html'), 'utf8');
+  const bio = fs.readFileSync(path.join(destination, 'bio/index.html'), 'utf8');
+  const projects = fs.readFileSync(path.join(destination, 'projects/index.html'), 'utf8');
+  assert.match(home, /class="header">Test Owner<\/span>/);
+  assert.match(bio, />Education<\/h3>/);
+  assert.match(bio, />Internships<\/h3>/);
+  assert.match(projects, /href="https:\/\/example\.com\/project"/);
+  assert.match(projects, /href="\/projects\/internal\.html"/);
+  assert.match(projects, /External project/);
+  assert.match(projects, /Internal project/);
+  assert.doesNotMatch(projects, /Hidden draft/);
+});
