@@ -422,6 +422,14 @@ body.home-page {
   font-weight: 500;
 }
 
+.ui.cards > .project-card .description p {
+  margin: 0;
+}
+
+.ui.cards > .project-card .date {
+  font-style: italic;
+}
+
 .ui.cards > .project-card .ui.basic.label {
   color: #444 !important;
 }

@@ -34,7 +34,8 @@ test('home, resume and project pages render their data', (t) => {
     { title: 'Internal project', area: 'Systems & Hardware', projecturl: '/projects/internal.html',
       date: '2020-01-01' },
     { title: 'External project', area: 'Systems & Hardware', image: 'static/assets/example.png',
-      projecturl: 'https://example.com/project', date: '2020-01-02', demo: true, labels: ['Example'] },
+      projecturl: 'https://example.com/project', date: '2020-01-02', demo: true, labels: ['Example'],
+      summary: 'A **highlighted** project & example' },
     { title: 'Hidden draft', area: 'Web & Visualization', projecturl: 'https://example.com/draft',
       date: '2020-01-03', draft: true }
   ];
@@ -98,6 +99,7 @@ test('home, resume and project pages render their data', (t) => {
   assert.ok(!fs.existsSync(path.join(destination, 'projects/external.html')));
   assert.ok(projects.indexOf('External project') < projects.indexOf('Internal project'));
   assert.match(projects, /Live-Demo/);
+  assert.match(projects, /A <strong>highlighted<\/strong> project &amp; example/);
   assert.match(projects, />Example<\/div>/);
   assert.match(projects, /<a href="#systems-hardware">Systems &amp; Hardware<\/a>/);
   assert.match(projects, /<section class="project-area" id="systems-hardware"/);

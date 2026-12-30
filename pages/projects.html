@@ -47,7 +47,7 @@ navigation: projects
             {% endif %}
           </div>
           <div class="description">
-            {{ project.summary }}
+            {{ project.summary | escape | markdownify }}
           </div>
         </div>
         <div class="extra content">

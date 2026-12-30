@@ -90,6 +90,9 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       fits(win, 'projects');
       checkCardContrast(win, false);
       const firstCard = doc.querySelector('.project-card');
+      check(win.getComputedStyle(firstCard.querySelector('.date')).fontStyle === 'italic',
+        'project date is not italic');
+      check(firstCard.querySelector('.description strong'), 'project description emphasis is missing');
       firstCard.focus();
       check(firstCard.matches(':focus-visible') && parseFloat(win.getComputedStyle(firstCard).outlineWidth) >= 3,
         'project card keyboard focus is not visible');

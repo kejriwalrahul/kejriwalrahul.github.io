@@ -42,6 +42,8 @@ add a separate page if a project needs its own detail page.
 Each project needs a title, `projecturl`, an ISO date (`YYYY-MM-DD`) and an
 `area` listed under `project-areas` in `_data/site.yml`, which also sets the
 section order.
+Project summaries support Markdown bold (`**important text**`); keep them to
+one paragraph without links because the whole card is already a link.
 Set `draft` to `true` to hide a project.
 Résumé sections are grouped in `_includes/bio/`.
 
