@@ -16,6 +16,15 @@ test('home, resume and project pages render their data', (t) => {
   for (const entry of ['_config.yml', '_data', '_includes', '_layouts', 'index.html', '404.md', 'bio']) {
     fs.cpSync(path.join(root, entry), path.join(source, entry), { recursive: true });
   }
+  for (const entry of ['AGENTS.md', 'README.md', 'Gemfile', 'Gemfile.lock']) {
+    fs.writeFileSync(path.join(source, entry), 'Repository-only fixture');
+  }
+  fs.mkdirSync(path.join(source, 'test'));
+  fs.writeFileSync(path.join(source, 'test/fixture.txt'), 'Repository-only fixture');
+  for (const entry of ['node_modules', 'vendor/bundle', 'vendor/cache', 'vendor/gems', 'vendor/ruby']) {
+    fs.mkdirSync(path.join(source, entry), { recursive: true });
+    fs.writeFileSync(path.join(source, entry, 'fixture.txt'), 'Repository-only fixture');
+  }
   const bioPath = path.join(source, '_data/bio.json');
   const bioData = JSON.parse(fs.readFileSync(bioPath, 'utf8'));
   bioData.basics.name = 'Test Owner';
@@ -48,6 +57,11 @@ test('home, resume and project pages render their data', (t) => {
     assert.match(html, /href="#main-content">Skip to content<\/a>/);
     assert.match(html, /<main id="main-content"/);
     assert.doesNotMatch(html, /<a\b[^>]*>\s*<button\b/);
+    assert.doesNotMatch(html, /jquery|semantic\.min\.js|\.embed\(\)/i);
+  }
+  for (const entry of ['_data', 'test', 'AGENTS.md', 'AGENTS.html', 'README.md', 'README.html',
+    'Gemfile', 'Gemfile.lock', 'node_modules', 'vendor/bundle', 'vendor/cache', 'vendor/gems', 'vendor/ruby']) {
+    assert.ok(!fs.existsSync(path.join(destination, entry)), `${entry} should not be published`);
   }
   assert.match(bio, />Education<\/h2>/);
   assert.match(bio, />Internships<\/h2>/);

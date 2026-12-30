@@ -3,7 +3,17 @@ url: "https://kejriwalrahul.github.io"
 baseurl: ""
 
 markdown: kramdown
-include: [_data]
+exclude:
+  - AGENTS.md
+  - README.md
+  - test
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
 
 defaults:
   - scope:
