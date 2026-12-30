@@ -41,7 +41,7 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       page + ' has horizontal overflow at ' + doc.clientWidth + ': ' + overflow);
   };
   (async () => {
-    for (const [width, height] of [[320, 568], [390, 844], [1280, 800]]) {
+    for (const [width, height] of [[320, 568], [390, 844], [600, 800], [601, 800], [1280, 800]]) {
       localStorage.clear();
       frame.style.width = width + 'px';
       frame.style.height = height + 'px';
@@ -65,9 +65,99 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       check(doc.querySelector('.home-portrait img').naturalWidth > 0, 'portrait image did not load');
       check(Math.abs((portrait.left + portrait.right) - (card.left + card.right)) < 2,
         'portrait is not centered on the card');
-      const toggle = doc.querySelector('[data-theme-toggle]');
+      check(!doc.querySelector('[data-theme-toggle]'), 'home unexpectedly has a theme toggle');
+      win = await navigate(doc.querySelector('a[href="/projects/"]'));
+      doc = win.document;
+      fits(win, 'projects');
+      const toggle = doc.querySelector('nav [data-theme-toggle]');
+      check(toggle && win.getComputedStyle(toggle).position !== 'fixed', 'toggle is not in the navbar');
+      const brand = doc.querySelector('nav .brand');
+      const brandImage = brand.querySelector('img').getBoundingClientRect();
+      const brandName = brand.querySelector('span').getBoundingClientRect();
+      const artifacts = doc.querySelector('nav a[href="/artifacts/"]');
+      check(artifacts && artifacts.textContent.trim() === 'Artifacts', 'artifacts tab missing');
+      const activeShade = win.getComputedStyle(doc.querySelector('nav .active.item'), '::before');
+      check(activeShade.display !== 'none' && activeShade.backgroundColor === 'rgb(238, 243, 248)',
+        'light navbar selected tab shading missing');
+      check(parseFloat(activeShade.top) > 0 && parseFloat(activeShade.borderTopLeftRadius) > 0 &&
+        parseFloat(activeShade.borderTopRightRadius) > 0,
+        'selected tab shading is not inset and rounded');
+      check(win.getComputedStyle(doc.querySelector('nav a[href="/bio/"]')).backgroundColor === 'rgba(0, 0, 0, 0)',
+        'unselected navbar tab is shaded');
+      const resumeTab = doc.querySelector('nav a[href="/bio/"]');
+      check(win.getComputedStyle(resumeTab, '::before').backgroundColor === 'rgba(0, 0, 0, 0)',
+        'unselected navbar tab has visible shading');
+      resumeTab.focus();
+      check(resumeTab.matches(':focus-visible'), 'keyboard focus is not visible on navbar tab');
+      check(win.getComputedStyle(resumeTab, '::before').backgroundColor === 'rgb(242, 246, 250)' &&
+        win.getComputedStyle(resumeTab).color === 'rgb(27, 38, 51)',
+        'light navbar focus styling missing');
+      resumeTab.blur();
+      const selectedTab = doc.querySelector('nav .active.item');
+      selectedTab.focus();
+      check(win.getComputedStyle(selectedTab, '::before').backgroundColor === 'rgb(238, 243, 248)',
+        'light selected tab shading changed on focus');
+      selectedTab.blur();
+      check(parseFloat(win.getComputedStyle(brand).borderRadius) >= 20, 'navbar brand is not a pill');
+      check(brandImage.width >= (width <= 370 ? 34 : 42) && parseFloat(win.getComputedStyle(brand).fontSize) >= 15.9,
+        'navbar brand is too small');
+      for (const link of doc.querySelectorAll('nav a.item:not(.brand)')) {
+        const style = win.getComputedStyle(link);
+        const bounds = link.getBoundingClientRect();
+        const toggleBounds = toggle.getBoundingClientRect();
+        check(parseFloat(style.fontSize) >= (width <= 370 ? 13.9 : 15.9) && parseInt(style.fontWeight, 10) >= 600,
+          'navbar tab is not prominent enough');
+        check(bounds.right <= toggleBounds.left || bounds.bottom <= toggleBounds.top || bounds.top >= toggleBounds.bottom,
+          'navbar tab overlaps theme toggle');
+      }
+      if (width === 1280) {
+        const projectsTab = doc.querySelector('nav a[href="/projects/"]').getBoundingClientRect();
+        check(projectsTab.left - brand.getBoundingClientRect().right < 25,
+          'navbar tabs are not aligned next to the brand');
+        check(Math.abs((projectsTab.top + projectsTab.bottom) - (brandImage.top + brandImage.bottom)) < 3,
+          'navbar tabs and brand are not vertically aligned');
+      }
+      const name = brand.querySelector('span');
+      if (width <= 600) {
+        check(brandName.width <= 1 && win.getComputedStyle(name).position === 'absolute' &&
+          win.getComputedStyle(name).visibility === 'visible' && name.textContent.trim(),
+          'mobile navbar name is not visually hidden while retaining its label');
+      } else {
+        check(Math.abs((brandImage.top + brandImage.bottom) - (brandName.top + brandName.bottom)) < 2,
+          'navbar portrait and name are not aligned');
+        check(name.scrollWidth <= brandName.width + 1, 'navbar name is clipped');
+      }
+      check(toggle.getBoundingClientRect().width >= 44 && toggle.getBoundingClientRect().height >= 44,
+        'theme toggle target is too small');
+      check(parseFloat(win.getComputedStyle(toggle.querySelector('.theme-icon-moon')).strokeWidth) >= 2.4,
+        'theme icon is too thin');
+      check(win.getComputedStyle(toggle).color === 'rgb(27, 38, 51)', 'light theme icon contrast missing');
       toggle.click();
       check(toggle.getAttribute('aria-pressed') === 'true', 'dark mode state not announced');
+      check(win.getComputedStyle(doc.querySelector('nav')).backgroundColor === 'rgb(24, 34, 45)',
+        'dark navbar background missing');
+      check(win.getComputedStyle(doc.querySelector('nav .active.item')).borderBottomColor === 'rgb(130, 199, 255)',
+        'dark navbar active indicator missing');
+      check(win.getComputedStyle(doc.querySelector('nav .active.item'), '::before').backgroundColor === 'rgb(42, 64, 84)',
+        'dark navbar selected tab shading missing');
+      check(win.getComputedStyle(doc.querySelector('nav .active.item')).color === 'rgb(255, 255, 255)',
+        'dark navbar active text is not legible');
+      resumeTab.focus();
+      check(win.getComputedStyle(resumeTab, '::before').backgroundColor === 'rgb(36, 55, 70)' &&
+        win.getComputedStyle(resumeTab).color === 'rgb(244, 247, 250)',
+        'dark navbar focus styling missing or text is not legible');
+      resumeTab.blur();
+      selectedTab.focus();
+      check(win.getComputedStyle(selectedTab, '::before').backgroundColor === 'rgb(42, 64, 84)',
+        'dark selected tab shading changed on focus');
+      selectedTab.blur();
+      check(win.getComputedStyle(doc.querySelector('.theme-icon-sun')).display !== 'none',
+        'dark mode icon missing');
+      check(win.getComputedStyle(toggle).color === 'rgb(244, 247, 250)', 'dark theme icon contrast missing');
+      win = await navigate(brand);
+      doc = win.document;
+      check(!doc.querySelector('[data-theme-toggle]'), 'home unexpectedly has a theme toggle');
+      check(doc.documentElement.dataset.theme === 'dark', 'theme did not persist on home');
       check(win.getComputedStyle(doc.body).backgroundColor === 'rgb(17, 24, 32)', 'dark background missing');
       check(win.getComputedStyle(doc.querySelector('.home-portrait img')).borderTopColor === 'rgb(255, 255, 255)',
         'dark portrait border missing');
@@ -99,6 +189,8 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
         'resume PDF did not load');
       check(doc.querySelector('nav a[aria-current="page"]').textContent.trim() === 'Resume',
         'resume navigation not marked current');
+      check(win.getComputedStyle(doc.querySelector('nav a[aria-current="page"]'), '::before').backgroundColor === 'rgb(42, 64, 84)',
+        'resume selected tab shading missing');
       const detail = doc.querySelector('details.resume-detail');
       check(detail && detail.querySelector('summary'), 'resume disclosure missing');
       const wasOpen = detail.open;
