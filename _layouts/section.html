@@ -1,0 +1,13 @@
+---
+layout: default
+---
+
+{% assign active = page.navigation %}
+{% if page.layout == "project" %}
+  {% assign active = "projects" %}
+{% endif %}
+{% include menubar.html active=active %}
+
+<main id="main-content">
+  {{ content }}
+</main>

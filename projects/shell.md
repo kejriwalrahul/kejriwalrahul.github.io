@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: images/shell.png
+image: assets/shell.png
 title: Shell
 projecturl: https://github.com/kejriwalrahul/Shell
 # All dates must be YYYY-MM-DD format!

@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: images/processor.jpg
+image: assets/processor.jpg
 title: 3 Stage Pipeline
 projecturl: https://github.com/kejriwalrahul/3-Stage-Pipeline
 # All dates must be YYYY-MM-DD format!

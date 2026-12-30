@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: images/network2.jpg
+image: assets/network2.jpg
 title: Go-Back-N Simulation
 projecturl: https://github.com/kejriwalrahul/Go-Back-N-Simulator
 # All dates must be YYYY-MM-DD format!

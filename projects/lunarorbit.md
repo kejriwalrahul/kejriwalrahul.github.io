@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: images/space2.jpg
+image: assets/space2.jpg
 title: LunarOrbit
 projecturl: https://kejriwalrahul.github.io/LunarOrbit/
 demo: true

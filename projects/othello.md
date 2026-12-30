@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: images/othello.svg
+image: assets/othello.svg
 title: Othello Bot
 projecturl: https://github.com/kejriwalrahul/Othello-Bot
 # All dates must be YYYY-MM-DD format!

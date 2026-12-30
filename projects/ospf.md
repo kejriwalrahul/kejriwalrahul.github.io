@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: images/network2.jpg
+image: assets/network2.jpg
 title: OSPF Routing Simulation
 projecturl: https://github.com/kejriwalrahul/OSPF-Routing-Simulation
 # All dates must be YYYY-MM-DD format!

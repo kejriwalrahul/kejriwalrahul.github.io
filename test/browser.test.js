@@ -56,6 +56,7 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
         'home needs a heading and portrait description');
       const portrait = doc.querySelector('.home-portrait').getBoundingClientRect();
       const card = doc.querySelector('.home-profile-card').getBoundingClientRect();
+      check(doc.querySelector('.home-portrait img').naturalWidth > 0, 'portrait image did not load');
       check(Math.abs((portrait.left + portrait.right) - (card.left + card.right)) < 2,
         'portrait is not centered on the card');
       const toggle = doc.querySelector('[data-theme-toggle]');

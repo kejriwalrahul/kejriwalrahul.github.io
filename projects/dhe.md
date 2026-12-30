@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: images/trafficleak3.jpg
+image: assets/trafficleak3.jpg
 title: DHE-1
 projecturl: https://github.com/kejriwalrahul/FHE-1
 # All dates must be YYYY-MM-DD format!

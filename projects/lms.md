@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: images/lib.jpg
+image: assets/lib.jpg
 title: Library Management System
 projecturl: https://github.com/kejriwalrahul/Library-Management-System
 # All dates must be YYYY-MM-DD format!

@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: images/processor.jpg
+image: assets/processor.jpg
 title: Processor-Simulator
 projecturl: https://github.com/kejriwalrahul/Processor-Simulator
 # All dates must be YYYY-MM-DD format!
