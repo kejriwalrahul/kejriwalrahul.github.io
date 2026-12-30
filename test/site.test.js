@@ -31,10 +31,13 @@ test('home, resume and project pages render their data', (t) => {
   fs.writeFileSync(bioPath, JSON.stringify(bioData));
   const projectPath = path.join(source, '_data/projects.json');
   const fixtures = [
-    { title: 'Internal project', projecturl: '/projects/internal.html', date: '2020-01-01' },
-    { title: 'External project', image: 'static/assets/example.png', projecturl: 'https://example.com/project',
-      date: '2020-01-02', demo: true, labels: ['Example'] },
-    { title: 'Hidden draft', projecturl: 'https://example.com/draft', date: '2020-01-03', draft: true }
+    { title: 'Internal project', area: 'Systems & Hardware', projecturl: '/projects/internal.html',
+      date: '2020-01-01' },
+    { title: 'External project', area: 'Systems & Hardware', image: 'static/assets/example.png',
+      projecturl: 'https://example.com/project', date: '2020-01-02', demo: true, labels: ['Example'],
+      summary: 'A **highlighted** project & example' },
+    { title: 'Hidden draft', area: 'Web & Visualization', projecturl: 'https://example.com/draft',
+      date: '2020-01-03', draft: true }
   ];
   fs.writeFileSync(projectPath, JSON.stringify(fixtures));
   fs.mkdirSync(path.join(source, 'projects'));
@@ -96,7 +99,13 @@ test('home, resume and project pages render their data', (t) => {
   assert.ok(!fs.existsSync(path.join(destination, 'projects/external.html')));
   assert.ok(projects.indexOf('External project') < projects.indexOf('Internal project'));
   assert.match(projects, /Live-Demo/);
+  assert.match(projects, /A <strong>highlighted<\/strong> project &amp; example/);
   assert.match(projects, />Example<\/div>/);
+  assert.match(projects, /<a href="#systems-hardware">Systems &amp; Hardware<\/a>/);
+  assert.match(projects, /<section class="project-area" id="systems-hardware"/);
+  assert.match(projects, /class="project-count">\(2 projects\)/);
+  assert.equal((projects.match(/opens in a new tab/g) || []).length, 2);
+  assert.doesNotMatch(projects, /web-visualization/);
 
   build('--baseurl', '/portfolio');
   const prefixedProjects = fs.readFileSync(path.join(destination, 'projects/index.html'), 'utf8');

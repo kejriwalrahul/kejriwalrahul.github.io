@@ -40,6 +40,25 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
     check(doc.scrollWidth <= doc.clientWidth + 1,
       page + ' has horizontal overflow at ' + doc.clientWidth + ': ' + overflow);
   };
+  const checkCardContrast = (win, dark) => {
+    const doc = win.document;
+    const card = doc.querySelector('.project-card');
+    const rgba = (value) => value.match(/[\\d.]+/g).map(Number);
+    const panel = rgba(win.getComputedStyle(card.querySelector('.project-content')).backgroundColor);
+    check(panel.length === 4 && panel[3] < 1, 'project panel should remain translucent');
+    const background = panel.slice(0, 3).map((value) =>
+      (value * panel[3] + (dark ? 255 : 0) * (1 - panel[3])) / 255);
+    const luminance = (rgb) => rgb.map((value) => value <= 0.04045 ? value / 12.92 :
+      ((value + 0.055) / 1.055) ** 2.4)
+      .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+    for (const selector of ['.header', '.meta', '.description', '.ui.basic.label']) {
+      const foreground = rgba(win.getComputedStyle(card.querySelector(selector)).color)
+        .slice(0, 3).map((value) => value / 255);
+      const levels = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+      check((levels[0] + 0.05) / (levels[1] + 0.05) >= 4.5,
+        (dark ? 'dark' : 'light') + ' project card ' + selector + ' has insufficient contrast');
+    }
+  };
   (async () => {
     for (const [width, height] of [[320, 568], [390, 844], [600, 800], [601, 800], [1280, 800]]) {
       localStorage.clear();
@@ -69,6 +88,23 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       win = await navigate(doc.querySelector('a[href="/projects/"]'));
       doc = win.document;
       fits(win, 'projects');
+      checkCardContrast(win, false);
+      const firstCard = doc.querySelector('.project-card');
+      check(win.getComputedStyle(firstCard.querySelector('.date')).fontStyle === 'italic',
+        'project date is not italic');
+      check(firstCard.querySelector('.description strong'), 'project description emphasis is missing');
+      firstCard.focus();
+      check(firstCard.matches(':focus-visible') && parseFloat(win.getComputedStyle(firstCard).outlineWidth) >= 3,
+        'project card keyboard focus is not visible');
+      firstCard.blur();
+      if (width === 1280) {
+        const cards = [...doc.querySelectorAll('.project-area:first-of-type .project-card')];
+        for (const row of [cards.slice(0, 3), cards.slice(3, 5)]) {
+          const positions = row.map((card) => card.querySelector('.description').getBoundingClientRect().top);
+          check(row.length >= 2 && Math.max(...positions) - Math.min(...positions) < 1,
+            'project descriptions are not aligned across the row');
+        }
+      }
       const toggle = doc.querySelector('nav [data-theme-toggle]');
       check(toggle && win.getComputedStyle(toggle).position !== 'fixed', 'toggle is not in the navbar');
       const brand = doc.querySelector('nav .brand');
@@ -76,6 +112,8 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       const brandName = brand.querySelector('span').getBoundingClientRect();
       const artifacts = doc.querySelector('nav a[href="/artifacts/"]');
       check(artifacts && artifacts.textContent.trim() === 'Artifacts', 'artifacts tab missing');
+      check([...doc.querySelectorAll('nav a.item:not(.brand)')].map((link) => link.textContent.trim()).join(',') ===
+        'Resume,Projects,Artifacts', 'navbar tabs are not in the expected order');
       const activeShade = win.getComputedStyle(doc.querySelector('nav .active.item'), '::before');
       check(activeShade.display !== 'none' && activeShade.backgroundColor === 'rgb(238, 243, 248)',
         'light navbar selected tab shading missing');
@@ -111,10 +149,10 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
           'navbar tab overlaps theme toggle');
       }
       if (width === 1280) {
-        const projectsTab = doc.querySelector('nav a[href="/projects/"]').getBoundingClientRect();
-        check(projectsTab.left - brand.getBoundingClientRect().right < 25,
+        const firstTab = doc.querySelector('nav a[href="/bio/"]').getBoundingClientRect();
+        check(firstTab.left - brand.getBoundingClientRect().right < 25,
           'navbar tabs are not aligned next to the brand');
-        check(Math.abs((projectsTab.top + projectsTab.bottom) - (brandImage.top + brandImage.bottom)) < 3,
+        check(Math.abs((firstTab.top + firstTab.bottom) - (brandImage.top + brandImage.bottom)) < 3,
           'navbar tabs and brand are not vertically aligned');
       }
       const name = brand.querySelector('span');
@@ -169,6 +207,22 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       check(doc.querySelector('.ui.cards > .card').style.backgroundImage.includes('/static/assets/'),
         'project image does not use the static asset path');
       check(doc.documentElement.dataset.theme === 'dark', 'theme did not persist across navigation');
+      checkCardContrast(win, true);
+      doc.querySelector('.project-card').focus();
+      check(parseFloat(win.getComputedStyle(doc.querySelector('.project-card')).outlineWidth) >= 3,
+        'dark project card keyboard focus is not visible');
+      const areaLinks = [...doc.querySelectorAll('.project-areas a')];
+      check(areaLinks.length === 6 && areaLinks.every((link) =>
+        doc.querySelector(link.getAttribute('href') + '.project-area .card')),
+        'project area links do not match the sections');
+      for (const [area, titles] of [
+        ['networks', ['Go-Back-N Simulation', 'OSPF Routing Simulation', 'Slotted Aloha Simulation']],
+        ['security', ['DHE-1', 'TrafficLeak']]
+      ]) {
+        const cards = [...doc.querySelectorAll('#' + area + ' .project-card .header > span:first-child')]
+          .map((title) => title.textContent.trim()).sort();
+        check(JSON.stringify(cards) === JSON.stringify(titles.sort()), area + ' projects are incorrect');
+      }
       check(doc.querySelector('nav a[aria-current="page"]').textContent.trim() === 'Projects',
         'projects navigation not marked current');
       const nav = doc.querySelector('nav a[aria-current="page"]').getBoundingClientRect();

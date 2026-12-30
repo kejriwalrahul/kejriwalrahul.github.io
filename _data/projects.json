@@ -2,39 +2,43 @@
   {
     "image": "static/assets/processor.jpg",
     "title": "3 Stage Pipeline",
+    "area": "Systems & Hardware",
     "projecturl": "https://github.com/kejriwalrahul/3-Stage-Pipeline",
     "date": "2017-02-01",
     "labels": [
       "Verilog",
       "Hardware Design"
     ],
-    "summary": "16-bit 3-Stage Pipeline processor implemented in Verilog"
+    "summary": "16-bit **3-Stage Pipeline processor** implemented in Verilog"
   },
   {
     "image": "static/assets/spellcheck.png",
     "title": "Spell Check",
+    "area": "AI & Natural Language",
     "projecturl": "https://github.com/kejriwalrahul/Spell-Check",
     "date": "2018-03-07",
     "labels": [
       "Python",
       "NLP"
     ],
-    "summary": "Noisy-channel based models for word, phrase and sentence level Spell Checking and Correction"
+    "summary": "**Noisy-channel based models** for word, phrase and sentence level Spell Checking and Correction"
   },
   {
     "image": "static/assets/wordsinbio.jpg",
     "title": "Words in Biology",
+    "area": "AI & Natural Language",
     "projecturl": "https://github.com/kejriwalrahul/Words-in-Biology",
     "date": "2018-04-12",
     "labels": [
       "Python",
       "NLP"
     ],
-    "summary": "Exploration of unsupervised word segmentation techniques and application towards protein classification"
+    "summary": "Exploration of **unsupervised word segmentation** techniques and application towards **protein classification**"
   },
   {
     "image": "static/assets/astar.gif",
     "title": "A* Visualization",
+    "area": "AI & Natural Language",
     "projecturl": "http://kejriwalrahul.github.io/A-Star-Visualization/",
     "demo": true,
     "date": "2016-04-01",
@@ -43,11 +47,12 @@
       "graphviz",
       "AI"
     ],
-    "summary": "Project that shows execution paths for A-Star Search algorithm and compares with Greedy BFS and Djikstra"
+    "summary": "Project that shows execution paths for **A-Star Search** algorithm and compares with **Greedy BFS and Djikstra**"
   },
   {
     "image": "static/assets/VIS.png",
     "title": "D3.js Data Visualization Demo",
+    "area": "Web & Visualization",
     "projecturl": "https://kejriwalrahul.github.io/d3js-Visualization-Demo/",
     "demo": true,
     "date": "2016-10-01",
@@ -56,44 +61,48 @@
       "JavaScript",
       "Data Analytics"
     ],
-    "summary": "Analysis of data sets from data.gov.in on Indian Literacy Rates and Per Capita Net State Domestic Product from 2011 census"
+    "summary": "Analysis of data sets from data.gov.in on **Indian Literacy Rates** and **Per Capita Net State Domestic Product** from 2011 census"
   },
   {
     "image": "static/assets/trafficleak3.jpg",
     "title": "DHE-1",
+    "area": "Security",
     "projecturl": "https://github.com/kejriwalrahul/FHE-1",
     "date": "2017-03-01",
     "labels": [
       "C",
       "Cryptography"
     ],
-    "summary": "DHE-1 is a hybrid SPN-Feistel symmetric cipher using dynamic round structure"
+    "summary": "DHE-1 is a **hybrid SPN-Feistel symmetric cipher** using dynamic round structure"
   },
   {
     "image": "static/assets/life.gif",
     "title": "Game of Life",
+    "area": "Web & Visualization",
     "projecturl": "https://kejriwalrahul.github.io/GameOfLife/",
     "demo": true,
     "date": "2017-02-01",
     "labels": [
       "JavaScript"
     ],
-    "summary": "A simple JS implementation of Conway's Game of Life"
+    "summary": "A simple JS implementation of **Conway's Game of Life**"
   },
   {
     "image": "static/assets/network2.jpg",
     "title": "Go-Back-N Simulation",
+    "area": "Networks",
     "projecturl": "https://github.com/kejriwalrahul/Go-Back-N-Simulator",
     "date": "2017-02-01",
     "labels": [
       "Java",
       "Networks"
     ],
-    "summary": "Simulates the Go-Back-N protocol used in Data Link & Transport layer of OSI model"
+    "summary": "Simulates the **Go-Back-N protocol** used in Data Link & Transport layer of OSI model"
   },
   {
     "image": "static/assets/lib.jpg",
     "title": "Library Management System",
+    "area": "Web & Visualization",
     "projecturl": "https://github.com/kejriwalrahul/Library-Management-System",
     "date": "2016-06-01",
     "labels": [
@@ -101,22 +110,24 @@
       "NodeJS",
       "AngularJS"
     ],
-    "summary": "A simple MEAN stack app demo"
+    "summary": "A simple **MEAN stack app** demo"
   },
   {
     "image": "static/assets/space2.jpg",
     "title": "LunarOrbit",
+    "area": "Web & Visualization",
     "projecturl": "https://kejriwalrahul.github.io/LunarOrbit/",
     "demo": true,
     "date": "2014-10-01",
     "labels": [
       "CSS"
     ],
-    "summary": "Simple CSS based animation for satellites orbiting moon"
+    "summary": "Simple **CSS based animation** for satellites orbiting moon"
   },
   {
     "image": "static/assets/compiler.jpg",
     "title": "MacroJava Compiler",
+    "area": "Programming Languages & Compilers",
     "projecturl": "https://github.com/kejriwalrahul/minijava-compiler",
     "date": "2016-11-01",
     "labels": [
@@ -125,11 +136,12 @@
       "JTB",
       "Compiler"
     ],
-    "summary": "Compiles MacroJava to MIPS assembly by performing multiple passes on the parse tree"
+    "summary": "Compiles **MacroJava to MIPS assembly** by performing multiple passes on the parse tree"
   },
   {
     "image": "static/assets/obfuscation.png",
     "title": "C Obfuscator",
+    "area": "Programming Languages & Compilers",
     "projecturl": "https://github.com/kejriwalrahul/C-Obfuscator",
     "date": "2016-11-01",
     "labels": [
@@ -139,44 +151,48 @@
       "Compiler",
       "Security"
     ],
-    "summary": "Compiles C to C♭ by performing multiple passes on the parse tree to obfuscate the code"
+    "summary": "Compiles **C to C♭** by performing multiple passes on the parse tree to **obfuscate the code**"
   },
   {
     "image": "static/assets/network2.jpg",
     "title": "OSPF Routing Simulation",
+    "area": "Networks",
     "projecturl": "https://github.com/kejriwalrahul/OSPF-Routing-Simulation",
     "date": "2017-04-01",
     "labels": [
       "Java",
       "Networks"
     ],
-    "summary": "Simulates the Open Shortest Path First protocol used by IP networks"
+    "summary": "Simulates the **Open Shortest Path First protocol** used by IP networks"
   },
   {
     "image": "static/assets/othello.svg",
     "title": "Othello Bot",
+    "area": "AI & Natural Language",
     "projecturl": "https://github.com/kejriwalrahul/Othello-Bot",
     "date": "2016-10-01",
     "labels": [
       "C++",
       "AI"
     ],
-    "summary": "Othello bot using Alpha-Beta pruning and SSS* algorithms on top of the Desdemona framework"
+    "summary": "Othello bot using **Alpha-Beta pruning** and **SSS\\*** algorithms on top of the Desdemona framework"
   },
   {
     "image": "static/assets/processor.jpg",
     "title": "Processor-Simulator",
+    "area": "Systems & Hardware",
     "projecturl": "https://github.com/kejriwalrahul/Processor-Simulator",
     "date": "2017-09-01",
     "labels": [
       "C++",
       "Hardware Design"
     ],
-    "summary": "C++ based simulator for different processor designs"
+    "summary": "C++ based simulator for different **processor designs**"
   },
   {
     "image": "static/assets/office2.jpg",
     "title": "RealOffice",
+    "area": "Web & Visualization",
     "projecturl": "https://github.com/kejriwalrahul/RealOffice",
     "date": "2017-03-01",
     "labels": [
@@ -186,44 +202,48 @@
       "jQuery",
       "Software Engg"
     ],
-    "summary": "Web App to digitize office workflows"
+    "summary": "Web App to **digitize office workflows**"
   },
   {
     "image": "static/assets/regex.png",
     "title": "Regular Expression Matching",
+    "area": "Programming Languages & Compilers",
     "projecturl": "https://github.com/kejriwalrahul/Regular-Expression-Matching",
     "date": "2016-05-01",
     "labels": [
       "regex",
       "Python"
     ],
-    "summary": "Implementation of regex string matching algorithm"
+    "summary": "Implementation of **regex string matching** algorithm"
   },
   {
     "image": "static/assets/shell.png",
     "title": "Shell",
+    "area": "Systems & Hardware",
     "projecturl": "https://github.com/kejriwalrahul/Shell",
     "date": "2016-09-01",
     "labels": [
       "C",
       "Linux"
     ],
-    "summary": "A simplistic shell implementation"
+    "summary": "A simplistic **shell implementation**"
   },
   {
     "image": "static/assets/network2.jpg",
     "title": "Slotted Aloha Simulation",
+    "area": "Networks",
     "projecturl": "https://github.com/kejriwalrahul/Slotted-Aloha-Simulator",
     "date": "2017-03-01",
     "labels": [
       "Java",
       "Networks"
     ],
-    "summary": "Simulates the Slotted Aloha protocol used in MAC layer of OSI model"
+    "summary": "Simulates the **Slotted Aloha protocol** used in MAC layer of OSI model"
   },
   {
     "image": "static/assets/trafficleak3.jpg",
     "title": "TrafficLeak",
+    "area": "Security",
     "projecturl": "https://github.com/kejriwalrahul/TrafficLeak",
     "date": "2017-11-01",
     "labels": [
@@ -232,17 +252,18 @@
       "Machine Learning",
       "Security"
     ],
-    "summary": "Side Channel Attack on Encryted Web Traffic"
+    "summary": "**Side Channel Attack** on Encryted Web Traffic"
   },
   {
     "image": "static/assets/tsp.jpg",
     "title": "TSP",
+    "area": "AI & Natural Language",
     "projecturl": "https://github.com/kejriwalrahul/TSP",
     "date": "2016-10-01",
     "labels": [
       "Python",
       "AI"
     ],
-    "summary": "Implementations of different optimization techniques for TSP"
+    "summary": "Implementations of different **optimization techniques** for TSP"
   }
 ]

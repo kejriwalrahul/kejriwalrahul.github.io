@@ -16,7 +16,12 @@ test('portfolio data is valid JSON', () => {
 test('project data contains links and valid image paths', () => {
   const projects = JSON.parse(fs.readFileSync(path.join(root, '_data/projects.json'), 'utf8'));
   assert.ok(Array.isArray(projects));
+  const config = fs.readFileSync(path.join(root, '_data/site.yml'), 'utf8');
+  const areas = config.match(/^project-areas:\n((?: {2}- .*\n?)+)/m)[1]
+    .trim().split('\n').map((line) => line.replace(/^\s*- /, ''));
   for (const project of projects) {
+    // Projects with an unlisted area are silently left off the page.
+    assert.ok(areas.includes(project.area), `${project.title} has an unknown area`);
     assert.ok(typeof project.title === 'string' && project.title.trim(), 'project title is missing');
     assert.ok(typeof project.projecturl === 'string' && project.projecturl.trim(), `${project.title} has no link`);
     assert.match(project.date, /^\d{4}-\d{2}-\d{2}$/, `${project.title} has an invalid date`);
