@@ -76,8 +76,12 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       const brandName = brand.querySelector('span').getBoundingClientRect();
       const artifacts = doc.querySelector('nav a[href="/artifacts/"]');
       check(artifacts && artifacts.textContent.trim() === 'Artifacts', 'artifacts tab missing');
-      check(win.getComputedStyle(doc.querySelector('nav .active.item')).backgroundColor === 'rgb(238, 243, 248)',
+      const activeShade = win.getComputedStyle(doc.querySelector('nav .active.item'), '::before');
+      check(activeShade.display !== 'none' && activeShade.backgroundColor === 'rgb(238, 243, 248)',
         'light navbar selected tab shading missing');
+      check(parseFloat(activeShade.top) > 0 && parseFloat(activeShade.borderTopLeftRadius) > 0 &&
+        parseFloat(activeShade.borderTopRightRadius) > 0,
+        'selected tab shading is not inset and rounded');
       check(win.getComputedStyle(doc.querySelector('nav a[href="/bio/"]')).backgroundColor === 'rgba(0, 0, 0, 0)',
         'unselected navbar tab is shaded');
       check(parseFloat(win.getComputedStyle(brand).borderRadius) >= 20, 'navbar brand is not a pill');
@@ -120,7 +124,7 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
         'dark navbar background missing');
       check(win.getComputedStyle(doc.querySelector('nav .active.item')).borderBottomColor === 'rgb(130, 199, 255)',
         'dark navbar active indicator missing');
-      check(win.getComputedStyle(doc.querySelector('nav .active.item')).backgroundColor === 'rgb(42, 64, 84)',
+      check(win.getComputedStyle(doc.querySelector('nav .active.item'), '::before').backgroundColor === 'rgb(42, 64, 84)',
         'dark navbar selected tab shading missing');
       check(win.getComputedStyle(doc.querySelector('nav .active.item')).color === 'rgb(255, 255, 255)',
         'dark navbar active text is not legible');
@@ -162,7 +166,7 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
         'resume PDF did not load');
       check(doc.querySelector('nav a[aria-current="page"]').textContent.trim() === 'Resume',
         'resume navigation not marked current');
-      check(win.getComputedStyle(doc.querySelector('nav a[aria-current="page"]')).backgroundColor === 'rgb(42, 64, 84)',
+      check(win.getComputedStyle(doc.querySelector('nav a[aria-current="page"]'), '::before').backgroundColor === 'rgb(42, 64, 84)',
         'resume selected tab shading missing');
       const detail = doc.querySelector('details.resume-detail');
       check(detail && detail.querySelector('summary'), 'resume disclosure missing');

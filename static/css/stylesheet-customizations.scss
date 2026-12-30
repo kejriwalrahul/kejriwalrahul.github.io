@@ -188,7 +188,21 @@ body.home-page {
 }
 
 .ui.secondary.pointing.menu.site-navigation .active.item {
+  isolation: isolate;
+  background-color: transparent;
+}
+
+.ui.secondary.pointing.menu.site-navigation .active.item::before {
+  // Semantic UI hides secondary-menu pseudo-elements with !important.
+  display: block !important;
+  content: "";
+  position: absolute;
+  inset: 10px 0 0;
+  width: auto;
+  height: auto;
+  border-radius: 8px 8px 0 0;
   background-color: #eef3f8;
+  z-index: -1;
 }
 
 .ui.secondary.pointing.menu.site-navigation .brand.item {
@@ -434,9 +448,12 @@ html[data-theme="dark"] .ui.secondary.pointing.menu.site-navigation {
 }
 
 html[data-theme="dark"] .ui.secondary.pointing.menu.site-navigation .active.item {
-  background-color: #2a4054;
   border-color: #82c7ff;
   color: #fff;
+}
+
+html[data-theme="dark"] .ui.secondary.pointing.menu.site-navigation .active.item::before {
+  background-color: #2a4054;
 }
 
 html[data-theme="dark"] .ui.secondary.pointing.menu.site-navigation .brand.item {
