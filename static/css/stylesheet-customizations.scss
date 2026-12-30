@@ -187,6 +187,10 @@ body.home-page {
   font-weight: 600;
 }
 
+.ui.secondary.pointing.menu.site-navigation .active.item {
+  background-color: #eef3f8;
+}
+
 .ui.secondary.pointing.menu.site-navigation .brand.item {
   flex: 0 0 auto;
   align-self: center;
@@ -430,6 +434,7 @@ html[data-theme="dark"] .ui.secondary.pointing.menu.site-navigation {
 }
 
 html[data-theme="dark"] .ui.secondary.pointing.menu.site-navigation .active.item {
+  background-color: #2a4054;
   border-color: #82c7ff;
   color: #fff;
 }
