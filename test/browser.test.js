@@ -207,9 +207,17 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       check(parseFloat(win.getComputedStyle(doc.querySelector('.project-card')).outlineWidth) >= 3,
         'dark project card keyboard focus is not visible');
       const areaLinks = [...doc.querySelectorAll('.project-areas a')];
-      check(areaLinks.length === 5 && areaLinks.every((link) =>
+      check(areaLinks.length === 6 && areaLinks.every((link) =>
         doc.querySelector(link.getAttribute('href') + '.project-area .card')),
         'project area links do not match the sections');
+      for (const [area, titles] of [
+        ['networks', ['Go-Back-N Simulation', 'OSPF Routing Simulation', 'Slotted Aloha Simulation']],
+        ['security', ['DHE-1', 'TrafficLeak']]
+      ]) {
+        const cards = [...doc.querySelectorAll('#' + area + ' .project-card .header > span:first-child')]
+          .map((title) => title.textContent.trim()).sort();
+        check(JSON.stringify(cards) === JSON.stringify(titles.sort()), area + ' projects are incorrect');
+      }
       check(doc.querySelector('nav a[aria-current="page"]').textContent.trim() === 'Projects',
         'projects navigation not marked current');
       const nav = doc.querySelector('nav a[aria-current="page"]').getBoundingClientRect();

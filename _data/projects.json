@@ -66,7 +66,7 @@
   {
     "image": "static/assets/trafficleak3.jpg",
     "title": "DHE-1",
-    "area": "Networks & Security",
+    "area": "Security",
     "projecturl": "https://github.com/kejriwalrahul/FHE-1",
     "date": "2017-03-01",
     "labels": [
@@ -90,7 +90,7 @@
   {
     "image": "static/assets/network2.jpg",
     "title": "Go-Back-N Simulation",
-    "area": "Networks & Security",
+    "area": "Networks",
     "projecturl": "https://github.com/kejriwalrahul/Go-Back-N-Simulator",
     "date": "2017-02-01",
     "labels": [
@@ -156,7 +156,7 @@
   {
     "image": "static/assets/network2.jpg",
     "title": "OSPF Routing Simulation",
-    "area": "Networks & Security",
+    "area": "Networks",
     "projecturl": "https://github.com/kejriwalrahul/OSPF-Routing-Simulation",
     "date": "2017-04-01",
     "labels": [
@@ -231,7 +231,7 @@
   {
     "image": "static/assets/network2.jpg",
     "title": "Slotted Aloha Simulation",
-    "area": "Networks & Security",
+    "area": "Networks",
     "projecturl": "https://github.com/kejriwalrahul/Slotted-Aloha-Simulator",
     "date": "2017-03-01",
     "labels": [
@@ -243,7 +243,7 @@
   {
     "image": "static/assets/trafficleak3.jpg",
     "title": "TrafficLeak",
-    "area": "Networks & Security",
+    "area": "Security",
     "projecturl": "https://github.com/kejriwalrahul/TrafficLeak",
     "date": "2017-11-01",
     "labels": [
