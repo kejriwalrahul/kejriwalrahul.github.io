@@ -33,6 +33,9 @@ this setup was added. Update the gem and lockfile together when upgrading.
 - `index.html`, `projects/index.html` and `bio/index.html`: page-specific markup.
 - `css/stylesheet-customizations.scss`: site-specific styling.
 
+Jekyll reads `_data/` while building, but does not publish the raw data files,
+tests or repository documentation.
+
 ## Write a blog post
 
 Create `_posts/YYYY-MM-DD-title.md` with front matter and Markdown content:
@@ -50,6 +53,9 @@ Jekyll uses the date in the filename and publishes the post at
 published posts are publicly accessible by their URL. For an unpublished draft,
 use `_drafts/title.md` instead; run `bundle exec jekyll serve --drafts` to
 preview drafts locally.
+
+The site no longer loads Semantic UI's JavaScript or jQuery. Use standard
+HTML for video embeds instead of Semantic UI's embed component.
 
 ## Check changes
 
