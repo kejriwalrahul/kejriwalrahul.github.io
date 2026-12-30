@@ -1,4 +1,4 @@
-{% assign project_pages = site.pages | where: "type", "project" | where_exp: "page", "page.draft != true" %}
+{% assign project_pages = site.data.projects | where_exp: "project", "project.draft != true" %}
 {% assign num_projects = project_pages.size %}
 
 <div class="nonprintable" style="background-color: white;">

@@ -13,13 +13,17 @@ test('portfolio data is valid JSON', () => {
   assert.ok(fs.existsSync(path.join(root, bio.basics.picture.slice(1))), 'portrait asset is missing');
 });
 
-test('project image paths refer to existing assets', () => {
-  const projects = path.join(root, 'projects');
-  for (const file of fs.readdirSync(projects).filter((entry) => entry.endsWith('.md'))) {
-    const content = fs.readFileSync(path.join(projects, file), 'utf8');
-    const image = content.match(/^image:\s*(\S+)\s*$/m);
-    if (!image) continue;
-    assert.match(image[1], /^static\/assets\//, `${file} has an unexpected image path`);
-    assert.ok(fs.existsSync(path.join(root, image[1])), `${file} references a missing image`);
+test('project data contains links and valid image paths', () => {
+  const projects = JSON.parse(fs.readFileSync(path.join(root, '_data/projects.json'), 'utf8'));
+  assert.ok(Array.isArray(projects));
+  for (const project of projects) {
+    assert.ok(typeof project.title === 'string' && project.title.trim(), 'project title is missing');
+    assert.ok(typeof project.projecturl === 'string' && project.projecturl.trim(), `${project.title} has no link`);
+    assert.match(project.date, /^\d{4}-\d{2}-\d{2}$/, `${project.title} has an invalid date`);
+    if ('draft' in project) assert.equal(typeof project.draft, 'boolean', `${project.title} has an invalid draft flag`);
+    if (project.image) {
+      assert.match(project.image, /^static\/assets\//, `${project.title} has an unexpected image path`);
+      assert.ok(fs.existsSync(path.join(root, project.image)), `${project.title} references a missing image`);
+    }
   }
 });
