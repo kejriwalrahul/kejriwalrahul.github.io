@@ -19,7 +19,9 @@ navigation: projects
   {% assign area_projects = project_pages | where: "area", area %}
   {% if area_projects.size > 0 %}
   <section class="project-area" id="{{ area | slugify }}" aria-labelledby="{{ area | slugify }}-heading">
-    <h2 class="ui header" id="{{ area | slugify }}-heading">{{ area | escape }}</h2>
+    <h2 class="ui header" id="{{ area | slugify }}-heading">
+      {{ area | escape }} <span class="project-count">({{ area_projects.size }} {% if area_projects.size == 1 %}project{% else %}projects{% endif %})</span>
+    </h2>
     <div class="ui stackable three cards">
     {% for project in area_projects %}
       <a class="card project-card" href="{{ project.projecturl | relative_url }}" style="
@@ -29,27 +31,26 @@ navigation: projects
           background-position: left center;
           background-size: cover;
           box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)" target="_blank" rel="noopener noreferrer">
-        {% if project.image %}
-        <div class="image" style="height: 45px; z-index: 1;"></div>
-        {% endif %}
-        <div class="content" style="z-index: 1">
+        <div class="image project-image" aria-hidden="true"></div>
+        <div class="content project-content">
           <span class="header">
-            {{ project.title }}
-            <span class="ui right floated left aligned">
-              {% if project.demo %}
-              <span class="ui mini basic red label">Live-Demo</span>
-              {% endif %}
-            </span>
+            <span>{{ project.title }}</span>
+            <svg class="project-link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 5h6v6M19 5l-9 9M19 14v5H5V5h5"/>
+            </svg>
+            <span class="visually-hidden">(opens in a new tab)</span>
           </span>
           <div class="meta">
             <span class="date">{{ project.date | date: "%B, %Y" }}</span>
+            {% if project.demo %}
+            <span class="ui mini basic red label">Live-Demo</span>
+            {% endif %}
           </div>
-          <br>
-          <div class="description" style="font-weight: 500;">
+          <div class="description">
             {{ project.summary }}
           </div>
         </div>
-        <div class="extra content" style="z-index: 1">
+        <div class="extra content">
           <div class="ui mini labels">
             {% for label in project.labels %}
             <div class="ui basic label">{{ label }}</div>

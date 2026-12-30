@@ -101,6 +101,8 @@ test('home, resume and project pages render their data', (t) => {
   assert.match(projects, />Example<\/div>/);
   assert.match(projects, /<a href="#systems-hardware">Systems &amp; Hardware<\/a>/);
   assert.match(projects, /<section class="project-area" id="systems-hardware"/);
+  assert.match(projects, /class="project-count">\(2 projects\)/);
+  assert.equal((projects.match(/opens in a new tab/g) || []).length, 2);
   assert.doesNotMatch(projects, /web-visualization/);
 
   build('--baseurl', '/portfolio');

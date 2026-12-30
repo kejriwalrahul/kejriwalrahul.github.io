@@ -40,6 +40,25 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
     check(doc.scrollWidth <= doc.clientWidth + 1,
       page + ' has horizontal overflow at ' + doc.clientWidth + ': ' + overflow);
   };
+  const checkCardContrast = (win, dark) => {
+    const doc = win.document;
+    const card = doc.querySelector('.project-card');
+    const rgba = (value) => value.match(/[\\d.]+/g).map(Number);
+    const panel = rgba(win.getComputedStyle(card.querySelector('.project-content')).backgroundColor);
+    check(panel.length === 4 && panel[3] < 1, 'project panel should remain translucent');
+    const background = panel.slice(0, 3).map((value) =>
+      (value * panel[3] + (dark ? 255 : 0) * (1 - panel[3])) / 255);
+    const luminance = (rgb) => rgb.map((value) => value <= 0.04045 ? value / 12.92 :
+      ((value + 0.055) / 1.055) ** 2.4)
+      .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+    for (const selector of ['.header', '.meta', '.description', '.ui.basic.label']) {
+      const foreground = rgba(win.getComputedStyle(card.querySelector(selector)).color)
+        .slice(0, 3).map((value) => value / 255);
+      const levels = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+      check((levels[0] + 0.05) / (levels[1] + 0.05) >= 4.5,
+        (dark ? 'dark' : 'light') + ' project card ' + selector + ' has insufficient contrast');
+    }
+  };
   (async () => {
     for (const [width, height] of [[320, 568], [390, 844], [600, 800], [601, 800], [1280, 800]]) {
       localStorage.clear();
@@ -69,6 +88,20 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       win = await navigate(doc.querySelector('a[href="/projects/"]'));
       doc = win.document;
       fits(win, 'projects');
+      checkCardContrast(win, false);
+      const firstCard = doc.querySelector('.project-card');
+      firstCard.focus();
+      check(firstCard.matches(':focus-visible') && parseFloat(win.getComputedStyle(firstCard).outlineWidth) >= 3,
+        'project card keyboard focus is not visible');
+      firstCard.blur();
+      if (width === 1280) {
+        const cards = [...doc.querySelectorAll('.project-area:first-of-type .project-card')];
+        for (const row of [cards.slice(0, 3), cards.slice(3, 5)]) {
+          const positions = row.map((card) => card.querySelector('.description').getBoundingClientRect().top);
+          check(row.length >= 2 && Math.max(...positions) - Math.min(...positions) < 1,
+            'project descriptions are not aligned across the row');
+        }
+      }
       const toggle = doc.querySelector('nav [data-theme-toggle]');
       check(toggle && win.getComputedStyle(toggle).position !== 'fixed', 'toggle is not in the navbar');
       const brand = doc.querySelector('nav .brand');
@@ -169,8 +202,10 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       check(doc.querySelector('.ui.cards > .card').style.backgroundImage.includes('/static/assets/'),
         'project image does not use the static asset path');
       check(doc.documentElement.dataset.theme === 'dark', 'theme did not persist across navigation');
-      check(win.getComputedStyle(doc.querySelector('.project-card > .content')).backgroundColor ===
-        'rgba(27, 39, 51, 0.9)', 'dark project card text panel is not translucent');
+      checkCardContrast(win, true);
+      doc.querySelector('.project-card').focus();
+      check(parseFloat(win.getComputedStyle(doc.querySelector('.project-card')).outlineWidth) >= 3,
+        'dark project card keyboard focus is not visible');
       const areaLinks = [...doc.querySelectorAll('.project-areas a')];
       check(areaLinks.length === 5 && areaLinks.every((link) =>
         doc.querySelector(link.getAttribute('href') + '.project-area .card')),
