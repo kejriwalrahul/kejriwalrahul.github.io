@@ -65,9 +65,36 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       check(doc.querySelector('.home-portrait img').naturalWidth > 0, 'portrait image did not load');
       check(Math.abs((portrait.left + portrait.right) - (card.left + card.right)) < 2,
         'portrait is not centered on the card');
-      const toggle = doc.querySelector('[data-theme-toggle]');
+      check(!doc.querySelector('[data-theme-toggle]'), 'home unexpectedly has a theme toggle');
+      win = await navigate(doc.querySelector('a[href="/projects/"]'));
+      doc = win.document;
+      fits(win, 'projects');
+      const toggle = doc.querySelector('nav [data-theme-toggle]');
+      check(toggle && win.getComputedStyle(toggle).position !== 'fixed', 'toggle is not in the navbar');
+      const brand = doc.querySelector('nav .brand');
+      const brandImage = brand.querySelector('img').getBoundingClientRect();
+      const brandName = brand.querySelector('span').getBoundingClientRect();
+      check(Math.abs((brandImage.top + brandImage.bottom) - (brandName.top + brandName.bottom)) < 2,
+        'navbar portrait and name are not aligned');
+      check(brand.querySelector('span').scrollWidth <= brandName.width + 1,
+        'navbar name is clipped at ' + width + ': ' + brand.querySelector('span').scrollWidth + '/' + brandName.width +
+        ', items ' + [...brand.parentElement.children].map((el) => el.getBoundingClientRect().width).join(','));
+      check(toggle.getBoundingClientRect().width >= 44 && toggle.getBoundingClientRect().height >= 44,
+        'theme toggle target is too small');
       toggle.click();
       check(toggle.getAttribute('aria-pressed') === 'true', 'dark mode state not announced');
+      check(win.getComputedStyle(doc.querySelector('nav')).backgroundColor === 'rgb(24, 34, 45)',
+        'dark navbar background missing');
+      check(win.getComputedStyle(doc.querySelector('nav .active.item')).borderBottomColor === 'rgb(130, 199, 255)',
+        'dark navbar active indicator missing');
+      check(win.getComputedStyle(doc.querySelector('nav .active.item')).color === 'rgb(255, 255, 255)',
+        'dark navbar active text is not legible');
+      check(win.getComputedStyle(doc.querySelector('.theme-icon-sun')).display !== 'none',
+        'dark mode icon missing');
+      win = await navigate(brand);
+      doc = win.document;
+      check(!doc.querySelector('[data-theme-toggle]'), 'home unexpectedly has a theme toggle');
+      check(doc.documentElement.dataset.theme === 'dark', 'theme did not persist on home');
       check(win.getComputedStyle(doc.body).backgroundColor === 'rgb(17, 24, 32)', 'dark background missing');
       check(win.getComputedStyle(doc.querySelector('.home-portrait img')).borderTopColor === 'rgb(255, 255, 255)',
         'dark portrait border missing');

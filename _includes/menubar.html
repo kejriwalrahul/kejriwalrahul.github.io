@@ -1,7 +1,7 @@
 {% assign project_pages = site.data.projects | where_exp: "project", "project.draft != true" %}
 {% assign num_projects = project_pages.size %}
 
-<div class="nonprintable" style="background-color: white;">
+<div class="nonprintable site-header">
   <nav class="ui secondary pointing menu site-navigation" aria-label="Main navigation">
     <a href="{{ site.baseurl}}/" class="brand item">
       <img class="ui avatar image" src="{{ site.data.bio.basics.picture }}" alt=""><span>{{ site.data.bio.basics.name }}</span>
@@ -10,5 +10,14 @@
     <a href="{{ site.baseurl }}/projects/" class=" {% if include.active == "projects" %} active {% endif %}item"{% if page.url == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
     {% endif %}
     <a href="{{ site.baseurl }}/bio/" class=" {% if include.active == "bio" %} active {% endif %}item"{% if include.active == "bio" %} aria-current="page"{% endif %}>{{ site.data.site.bio-page-label }}</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+      <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8a8.5 8.5 0 1 0 11.7 11.7Z"/>
+      </svg>
+      <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+      </svg>
+    </button>
   </nav>
 </div>

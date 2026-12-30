@@ -63,6 +63,10 @@ test('home, resume and project pages render their data', (t) => {
   assert.match(home, /src="\/static\/assets\/mypic2\.jpeg"/);
   assert.match(home, /<a class="ui basic button" href="\/projects\/">Projects<\/a>/);
   assert.match(home, /<main id="main-content">[\s\S]*id="links-container"[\s\S]*<\/main>/);
+  assert.doesNotMatch(home, /data-theme-toggle/);
+  for (const html of [bio, projects, project, missing]) {
+    assert.match(html, /<nav\b[\s\S]*data-theme-toggle[\s\S]*<\/nav>/);
+  }
   for (const html of [home, bio, projects, project, missing]) {
     assert.match(html, /<html lang="en">/);
     assert.match(html, /href="#main-content">Skip to content<\/a>/);
