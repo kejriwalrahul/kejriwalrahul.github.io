@@ -53,6 +53,9 @@ preview drafts locally.
 
 ## Check changes
 
+Install Google Chrome or Chromium for the browser checks. Set `CHROME_BIN`
+if the browser executable is not named `google-chrome`.
+
 ```sh
 bundle exec jekyll build
 node --test test/*.test.js

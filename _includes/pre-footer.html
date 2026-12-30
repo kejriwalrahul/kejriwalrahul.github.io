@@ -1,6 +1,6 @@
 <!-- Always create iframes to embed videos if present. See: http://semantic-ui.com/modules/embed.html -->
 
-<div class='myfooter' style="width: 100vw; border-top: 2px solid rgba(34,36,38,.15); margin-top: 30px; text-align: center; padding: 20px; background-color: white;">
+<footer class='myfooter' style="width: 100%; border-top: 2px solid rgba(34,36,38,.15); margin-top: 30px; text-align: center; padding: 20px; background-color: white;">
 	{% for profile in site.data.bio.basics.profiles %}
 	  <a href="{{ profile.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ profile.network | escape }}" title="{{ profile.network | escape }}"> <i class="big {{ profile.icon | default: profile.network | downcase }} icon icon-color" style="font-size: 2em;" aria-hidden="true"></i> </a>
 	{% endfor %}
@@ -9,4 +9,4 @@
 	  <a href="mailto:{{ site.data.bio.basics.email }}" aria-label="Email" title="Email"> <i class="big mail square icon icon-color" style="font-size: 2em;" aria-hidden="true"></i> </a>
 	{% endif %}	
 	<br>
-</div>
+</footer>

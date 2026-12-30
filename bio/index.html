@@ -4,28 +4,25 @@ layout: bio
 
 <div style="margin-top: 10px; " class="ui stackable grid container">
   <div class="sixteen wide column no-bottom" style="text-align: center;">
-    <h2 class="ui center aligned header no-bottom">{{ site.data.bio.basics.name }}</h2>
+    <h1 class="ui center aligned header no-bottom resume-name">{{ site.data.bio.basics.name }}</h1>
     <div class="ui center aligned tiny header no-bottom" style="margin-top: 10px; margin-bottom: 15px !important;">
       <div style="margin: 6px">
         {% if site.data.bio.basics.website %}
-        <a href="{{ site.data.bio.basics.website }}"> <i class="large home icon "></i>{{ site.data.bio.basics.website | remove: "http://" | remove: "https://" }}</a>
+        <a href="{{ site.data.bio.basics.website }}"> <i class="large home icon" aria-hidden="true"></i>{{ site.data.bio.basics.website | remove: "http://" | remove: "https://" }}</a>
         {% endif %}
       </div>
       <div style="margin: 6px">
         {% if site.data.bio.basics.email %}
-        <a href="mailto:{{ site.data.bio.basics.email }}"> <i class="large mail outline icon "></i>{{ site.data.bio.basics.email }}</a>
+        <a href="mailto:{{ site.data.bio.basics.email }}"> <i class="large mail outline icon" aria-hidden="true"></i>{{ site.data.bio.basics.email }}</a>
         {% endif %}
       </div>
     </div>
-    <a href="{{ site.baseurl}}/images/Rahul_Kejriwal_v2.1.pdf" download>
-      <button class="ui positive button"><i class="download  large icon icon-color inverted" style="font-size: 1.3em"></i>PDF</button>
-    </a>
+    <a class="ui positive button" href="{{ site.baseurl}}/images/Rahul_Kejriwal_v2.1.pdf" download><i class="download large icon icon-color inverted" style="font-size: 1.3em" aria-hidden="true"></i>PDF</a>
   </div>
   <div class="eight wide right aligned column">
   </div>
 </div>
-
-<div style="margin-bottom: 20px" class="ui stackable grid container">
+<div style="margin-bottom: 20px" class="ui stackable grid container resume-sections">
   {% include bio-interests-1.html %}
   {% include bio-skills-1.html %}
   {% include bio-education-1.html %}
@@ -38,9 +35,3 @@ layout: bio
   {% include bio-courses-1.html %}
   {% include bio-references-1.html %}
 </div>
-
-<script language='javascript'>
-  $(document).ready(function(){
-    $('.ui.accordion').accordion();
-  });
-</script>

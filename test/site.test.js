@@ -13,7 +13,7 @@ test('home, resume and project pages render their data', (t) => {
   const source = path.join(tmp, 'source');
   const destination = path.join(tmp, 'site');
   fs.mkdirSync(source);
-  for (const entry of ['_config.yml', '_data', '_includes', '_layouts', 'index.html', 'bio']) {
+  for (const entry of ['_config.yml', '_data', '_includes', '_layouts', 'index.html', '404.md', 'bio']) {
     fs.cpSync(path.join(root, entry), path.join(source, entry), { recursive: true });
   }
   const bioPath = path.join(source, '_data/bio.json');
@@ -37,9 +37,24 @@ test('home, resume and project pages render their data', (t) => {
   const home = fs.readFileSync(path.join(destination, 'index.html'), 'utf8');
   const bio = fs.readFileSync(path.join(destination, 'bio/index.html'), 'utf8');
   const projects = fs.readFileSync(path.join(destination, 'projects/index.html'), 'utf8');
-  assert.match(home, /class="header">Test Owner<\/span>/);
-  assert.match(bio, />Education<\/h3>/);
-  assert.match(bio, />Internships<\/h3>/);
+  const project = fs.readFileSync(path.join(destination, 'projects/internal.html'), 'utf8');
+  const missing = fs.readFileSync(path.join(destination, '404.html'), 'utf8');
+  assert.match(home, /<h1 class="header">Test Owner<\/h1>/);
+  assert.match(home, /alt="Portrait of Test Owner"/);
+  assert.match(home, /<a class="ui basic button" href="\/projects\/">Projects<\/a>/);
+  assert.match(home, /<main id="main-content">[\s\S]*id="links-container"[\s\S]*<\/main>/);
+  for (const html of [home, bio, projects, project, missing]) {
+    assert.match(html, /<html lang="en">/);
+    assert.match(html, /href="#main-content">Skip to content<\/a>/);
+    assert.match(html, /<main id="main-content"/);
+    assert.doesNotMatch(html, /<a\b[^>]*>\s*<button\b/);
+  }
+  assert.match(bio, />Education<\/h2>/);
+  assert.match(bio, />Internships<\/h2>/);
+  assert.match(bio, /<details class="resume-detail"/);
+  assert.match(bio, /href="\/bio\/"[^>]*aria-current="page"/);
+  assert.match(projects, /href="\/projects\/"[^>]*aria-current="page"/);
+  assert.doesNotMatch(project, /aria-current="page"/);
   assert.match(projects, /href="https:\/\/example\.com\/project"/);
   assert.match(projects, /href="\/projects\/internal\.html"/);
   assert.match(projects, /External project/);

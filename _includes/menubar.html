@@ -2,13 +2,13 @@
 {% assign num_projects = project_pages.size %}
 
 <div class="nonprintable" style="background-color: white;">
-  <nav class="ui secondary pointing menu site-navigation">
+  <nav class="ui secondary pointing menu site-navigation" aria-label="Main navigation">
     <a href="{{ site.baseurl}}/" class="brand item">
-      <img class="ui avatar image" src="{{ site.data.bio.basics.picture }}"><span>{{ site.data.bio.basics.name }}</span>
+      <img class="ui avatar image" src="{{ site.data.bio.basics.picture }}" alt=""><span>{{ site.data.bio.basics.name }}</span>
     </a>
     {% if num_projects > 0 %}
-    <a href="{{ site.baseurl }}/projects" class=" {% if include.active == "projects" %} active {% endif %}item">Projects</a>
+    <a href="{{ site.baseurl }}/projects/" class=" {% if include.active == "projects" %} active {% endif %}item"{% if page.url == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
     {% endif %}
-    <a href="{{ site.baseurl }}/bio" class=" {% if include.active == "bio" %} active {% endif %}item">{{ site.data.site.bio-page-label }}</a>
+    <a href="{{ site.baseurl }}/bio/" class=" {% if include.active == "bio" %} active {% endif %}item"{% if include.active == "bio" %} aria-current="page"{% endif %}>{{ site.data.site.bio-page-label }}</a>
   </nav>
 </div>

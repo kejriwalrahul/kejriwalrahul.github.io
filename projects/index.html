@@ -3,6 +3,7 @@ layout: projects
 ---
 
 <div style="padding-top: 20px" class="ui container ">
+  <h1 class="visually-hidden">Projects</h1>
   <div class="ui stackable centered four cards">
     {% assign project_pages = site.pages | where: "type", "project" | sort: "date" | reverse %}
     {% for page in project_pages %}
@@ -13,7 +14,7 @@ layout: projects
           background-repeat: no-repeat;
           background-position: left center;
           background-size: cover;
-          box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)" target="_blank">
+          box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)" target="_blank" rel="noopener noreferrer">
         {% if page.image %}
         <div class="image" style="height: 45px; z-index: 1;"></div>
         {% endif %}
@@ -22,7 +23,7 @@ layout: projects
             {{ page.title }}
             <span class="ui right floated left aligned">
               {% if page.demo %}
-              <div class="ui mini basic red label">Live-Demo</div>
+              <span class="ui mini basic red label">Live-Demo</span>
               {% endif %}
             </span>
           </span>

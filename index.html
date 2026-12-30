@@ -3,15 +3,16 @@ layout: default
 is_home: True
 ---
 
+<main id="main-content">
 <div id="home-main-container" class="ui middle aligned grid">
   <div class="column" style="text-align: center;">
     <div style="display: inline-block;">
       <div class="ui fluid centered small circular image home-portrait">
-        <img src="{{ site.data.bio.basics.picture }}">
+        <img src="{{ site.data.bio.basics.picture }}" alt="Portrait of {{ site.data.bio.basics.name | escape }}">
       </div>
       <div style="max-width: 500px; margin-top: 0px" class="ui fluid centered card home-profile-card">
         <div class="center aligned content">
-          <span class="header">{{ site.data.bio.basics.name }}</span>
+          <h1 class="header">{{ site.data.bio.basics.name }}</h1>
           <div class="meta">
             <span class="date">{{ site.data.bio.basics.label }}</span>
           </div>
@@ -24,17 +25,13 @@ is_home: True
           <div class="description">
             Interests:
             {% for interest in site.data.bio.interests %}
-            <button class="ui basic label" style="margin: 2px; cursor: default;">{{ interest.name }}</button>
+            <span class="ui basic label" style="margin: 2px;">{{ interest.name }}</span>
             {% endfor %}
           </div>
         </div>
         <div class="center aligned content">
-          <a href="{{ site.baseurl}}/projects/">
-            <button class="ui basic button">Projects</button>
-          </a>
-          <a href="{{ site.baseurl}}/bio/">
-            <button class="ui basic button">{{ site.data.site.bio-page-label }}</button>
-          </a>
+          <a class="ui basic button" href="{{ site.baseurl}}/projects/">Projects</a>
+          <a class="ui basic button" href="{{ site.baseurl}}/bio/">{{ site.data.site.bio-page-label }}</a>
         </div>
       </div>
     </div>
@@ -43,3 +40,4 @@ is_home: True
     </div>
   </div>
 </div>
+</main>
