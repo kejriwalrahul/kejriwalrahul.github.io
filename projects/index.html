@@ -1,43 +1,44 @@
 ---
-layout: projects
+layout: section
+navigation: projects
 ---
 
 <div style="padding-top: 20px" class="ui container ">
   <h1 class="visually-hidden">Projects</h1>
   <div class="ui stackable centered four cards">
-    {% assign project_pages = site.pages | where: "type", "project" | sort: "date" | reverse %}
-    {% for page in project_pages %}
-      {% unless page.draft %}
-      <a class="card" href="{% if page.projecturl %}{{ page.projecturl }}{% else %}{{ site.baseurl }}{{ page.url }}{% endif %}" style="
+    {% assign project_pages = site.data.projects | sort: "date" | reverse %}
+    {% for project in project_pages %}
+      {% unless project.draft %}
+      <a class="card" href="{{ project.projecturl | relative_url }}" style="
           overflow: hidden;
-          background-image: url('{{ site.baseurl }}/{{ page.image }}');
+          background-image: url('{{ site.baseurl }}/{{ project.image }}');
           background-repeat: no-repeat;
           background-position: left center;
           background-size: cover;
           box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)" target="_blank" rel="noopener noreferrer">
-        {% if page.image %}
+        {% if project.image %}
         <div class="image" style="height: 45px; z-index: 1;"></div>
         {% endif %}
         <div class="content" style="background-color: rgba(255,255,255,0.9); z-index: 1">
           <span class="header">
-            {{ page.title }}
+            {{ project.title }}
             <span class="ui right floated left aligned">
-              {% if page.demo %}
+              {% if project.demo %}
               <span class="ui mini basic red label">Live-Demo</span>
               {% endif %}
             </span>
           </span>
           <div class="meta">
-            <span class="date">{{ page.date | date: "%B, %Y" }}</span>
+            <span class="date">{{ project.date | date: "%B, %Y" }}</span>
           </div>
           <br>
           <div class="description" style="font-weight: 500;">
-            {{ page.summary }}
+            {{ project.summary }}
           </div>
         </div>
         <div class="extra content" style="background-color: rgba(255,255,255,0.9); z-index: 1">
           <div class="ui mini labels">
-            {% for label in page.labels %}
+            {% for label in project.labels %}
             <div class="ui basic label">{{ label }}</div>
             {% endfor %}
           </div>

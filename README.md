@@ -26,15 +26,21 @@ this setup was added. Update the gem and lockfile together when upgrading.
 
 - `_data/bio.json`: home-page information, profile links and résumé entries.
 - `_data/site.yml`: page title, résumé label and syntax-highlighting theme.
-- `projects/`: project pages and card metadata in each file's front matter.
-- `images/`: portraits, project images and downloadable résumé PDFs.
+- `_data/projects.json`: project card titles, links, images and other metadata.
+- `static/assets/`: portraits, project images and downloadable résumé PDFs.
 - `_config.yml`: Jekyll build options and site URL/base path.
 - `_includes/` and `_layouts/`: page presentation.
 - `index.html`, `projects/index.html` and `bio/index.html`: page-specific markup.
-- `css/stylesheet-customizations.scss`: site-specific styling.
+- `static/css/stylesheet-customizations.scss`: site-specific styling.
+- `static/js/`: site JavaScript.
 
 Jekyll reads `_data/` while building, but does not publish the raw data files,
 tests or repository documentation.
+The shared `section` layout uses a page's `navigation` value (`bio` or
+`projects`) to highlight its menu item. Projects link to the URLs in the data;
+add a separate page if a project needs its own detail page.
+Each project needs a title, `projecturl` and an ISO date (`YYYY-MM-DD`).
+Set `draft` to `true` to hide a project.
 
 ## Write a blog post
 

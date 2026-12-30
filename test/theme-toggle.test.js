@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const head = fs.readFileSync(path.join(root, '_includes/head.html'), 'utf8');
 const initialScript = head.match(/<script>([\s\S]*?)<\/script>/)[1];
-const toggleScript = fs.readFileSync(path.join(root, 'js/theme-toggle.js'), 'utf8');
+const toggleScript = fs.readFileSync(path.join(root, 'static/js/theme-toggle.js'), 'utf8');
 
 function setupTheme(initialTheme, storageBlocked = false) {
   const attributes = {};

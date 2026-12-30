@@ -48,6 +48,9 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       let win = await load('/');
       let doc = win.document;
       fits(win, 'home');
+      const iconFonts = await doc.fonts.load('16px Icons');
+      check(iconFonts.length > 0 && iconFonts.every((font) => font.status === 'loaded'),
+        'icon font did not load');
       if (width === 390) {
         check(doc.documentElement.scrollHeight <= doc.documentElement.clientHeight + 1,
           'home unnecessarily scrolls at 390x844: ' + doc.documentElement.scrollHeight + '/' + doc.documentElement.clientHeight);
@@ -56,6 +59,7 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
         'home needs a heading and portrait description');
       const portrait = doc.querySelector('.home-portrait').getBoundingClientRect();
       const card = doc.querySelector('.home-profile-card').getBoundingClientRect();
+      check(doc.querySelector('.home-portrait img').naturalWidth > 0, 'portrait image did not load');
       check(Math.abs((portrait.left + portrait.right) - (card.left + card.right)) < 2,
         'portrait is not centered on the card');
       const toggle = doc.querySelector('[data-theme-toggle]');
@@ -69,6 +73,8 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       win = await navigate(doc.querySelector('a[href="/projects/"]'));
       doc = win.document;
       fits(win, 'projects');
+      check(doc.querySelector('.ui.cards > .card').style.backgroundImage.includes('/static/assets/'),
+        'project image does not use the static asset path');
       check(doc.documentElement.dataset.theme === 'dark', 'theme did not persist across navigation');
       check(doc.querySelector('nav a[aria-current="page"]').textContent.trim() === 'Projects',
         'projects navigation not marked current');
@@ -79,6 +85,8 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       win = await navigate(doc.querySelector('nav a[href="/bio/"]'));
       doc = win.document;
       fits(win, 'resume');
+      check((await fetch(doc.querySelector('a[download]').href, { method: 'HEAD' })).ok,
+        'resume PDF did not load');
       check(doc.querySelector('nav a[aria-current="page"]').textContent.trim() === 'Resume',
         'resume navigation not marked current');
       const detail = doc.querySelector('details.resume-detail');

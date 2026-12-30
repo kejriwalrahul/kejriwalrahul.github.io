@@ -29,19 +29,26 @@ test('home, resume and project pages render their data', (t) => {
   const bioData = JSON.parse(fs.readFileSync(bioPath, 'utf8'));
   bioData.basics.name = 'Test Owner';
   fs.writeFileSync(bioPath, JSON.stringify(bioData));
+  const projectPath = path.join(source, '_data/projects.json');
+  const fixtures = [
+    { title: 'Internal project', projecturl: '/projects/internal.html', date: '2020-01-01' },
+    { title: 'External project', image: 'static/assets/example.png', projecturl: 'https://example.com/project',
+      date: '2020-01-02', demo: true, labels: ['Example'] },
+    { title: 'Hidden draft', projecturl: 'https://example.com/draft', date: '2020-01-03', draft: true }
+  ];
+  fs.writeFileSync(projectPath, JSON.stringify(fixtures));
   fs.mkdirSync(path.join(source, 'projects'));
   fs.copyFileSync(path.join(root, 'projects/index.html'), path.join(source, 'projects/index.html'));
-  fs.writeFileSync(path.join(source, 'projects/external.md'),
-    '---\nlayout: project\ntype: project\ntitle: External project\nprojecturl: https://example.com/project\ndate: 2020-01-02\n---\n');
   fs.writeFileSync(path.join(source, 'projects/internal.md'),
-    '---\nlayout: project\ntype: project\ntitle: Internal project\ndate: 2020-01-01\n---\n');
-  fs.writeFileSync(path.join(source, 'projects/draft.md'),
-    '---\nlayout: project\ntype: project\ntitle: Hidden draft\ndraft: true\n---\n');
+    '---\nlayout: section\nnavigation: projects\ntitle: Internal project\n---\nProject detail.\n');
 
-  const result = spawnSync('bundle', [
-    'exec', 'jekyll', 'build', '--source', source, '--destination', destination
-  ], { cwd: root, encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr || result.stdout);
+  function build(...args) {
+    const result = spawnSync('bundle', [
+      'exec', 'jekyll', 'build', '--source', source, '--destination', destination, ...args
+    ], { cwd: root, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+  }
+  build();
 
   const home = fs.readFileSync(path.join(destination, 'index.html'), 'utf8');
   const bio = fs.readFileSync(path.join(destination, 'bio/index.html'), 'utf8');
@@ -50,6 +57,7 @@ test('home, resume and project pages render their data', (t) => {
   const missing = fs.readFileSync(path.join(destination, '404.html'), 'utf8');
   assert.match(home, /<h1 class="header">Test Owner<\/h1>/);
   assert.match(home, /alt="Portrait of Test Owner"/);
+  assert.match(home, /src="\/static\/assets\/mypic2\.jpeg"/);
   assert.match(home, /<a class="ui basic button" href="\/projects\/">Projects<\/a>/);
   assert.match(home, /<main id="main-content">[\s\S]*id="links-container"[\s\S]*<\/main>/);
   for (const html of [home, bio, projects, project, missing]) {
@@ -67,11 +75,28 @@ test('home, resume and project pages render their data', (t) => {
   assert.match(bio, />Internships<\/h2>/);
   assert.match(bio, /<details class="resume-detail"/);
   assert.match(bio, /href="\/bio\/"[^>]*aria-current="page"/);
+  assert.match(bio, /href="\/static\/assets\/Rahul_Kejriwal_v2\.1\.pdf"/);
   assert.match(projects, /href="\/projects\/"[^>]*aria-current="page"/);
+  assert.match(projects, /background-image: url\('\/static\/assets\/example\.png'\)/);
   assert.doesNotMatch(project, /aria-current="page"/);
+  assert.match(project, /href="\/projects\/" class="[^"]*\bactive\b/);
   assert.match(projects, /href="https:\/\/example\.com\/project"/);
   assert.match(projects, /href="\/projects\/internal\.html"/);
   assert.match(projects, /External project/);
   assert.match(projects, /Internal project/);
   assert.doesNotMatch(projects, /Hidden draft/);
+  assert.ok(!fs.existsSync(path.join(destination, 'projects/external.html')));
+  assert.ok(projects.indexOf('External project') < projects.indexOf('Internal project'));
+  assert.match(projects, /Live-Demo/);
+  assert.match(projects, />Example<\/div>/);
+
+  build('--baseurl', '/portfolio');
+  const prefixedProjects = fs.readFileSync(path.join(destination, 'projects/index.html'), 'utf8');
+  assert.match(prefixedProjects, /href="\/portfolio\/projects\/internal\.html"/);
+  assert.match(prefixedProjects, /href="https:\/\/example\.com\/project"/);
+
+  fs.writeFileSync(projectPath, JSON.stringify([fixtures[2]]));
+  build();
+  const noProjects = fs.readFileSync(path.join(destination, 'bio/index.html'), 'utf8');
+  assert.doesNotMatch(noProjects, /href="\/projects\/"/);
 });
