@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: assets/astar.gif
+image: static/assets/astar.gif
 title: A* Visualization
 projecturl: http://kejriwalrahul.github.io/A-Star-Visualization/
 demo: true

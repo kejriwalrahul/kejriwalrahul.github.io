@@ -32,7 +32,7 @@ test('home, resume and project pages render their data', (t) => {
   fs.mkdirSync(path.join(source, 'projects'));
   fs.copyFileSync(path.join(root, 'projects/index.html'), path.join(source, 'projects/index.html'));
   fs.writeFileSync(path.join(source, 'projects/external.md'),
-    '---\nlayout: project\ntype: project\ntitle: External project\nimage: assets/example.png\nprojecturl: https://example.com/project\ndate: 2020-01-02\n---\n');
+    '---\nlayout: project\ntype: project\ntitle: External project\nimage: static/assets/example.png\nprojecturl: https://example.com/project\ndate: 2020-01-02\n---\n');
   fs.writeFileSync(path.join(source, 'projects/internal.md'),
     '---\nlayout: project\ntype: project\ntitle: Internal project\ndate: 2020-01-01\n---\n');
   fs.writeFileSync(path.join(source, 'projects/draft.md'),
@@ -53,7 +53,7 @@ test('home, resume and project pages render their data', (t) => {
   const missing = fs.readFileSync(path.join(destination, '404.html'), 'utf8');
   assert.match(home, /<h1 class="header">Test Owner<\/h1>/);
   assert.match(home, /alt="Portrait of Test Owner"/);
-  assert.match(home, /src="\/assets\/mypic2\.jpeg"/);
+  assert.match(home, /src="\/static\/assets\/mypic2\.jpeg"/);
   assert.match(home, /<a class="ui basic button" href="\/projects\/">Projects<\/a>/);
   assert.match(home, /<main id="main-content">[\s\S]*id="links-container"[\s\S]*<\/main>/);
   for (const html of [home, bio, projects, project, missing]) {
@@ -71,9 +71,9 @@ test('home, resume and project pages render their data', (t) => {
   assert.match(bio, />Internships<\/h2>/);
   assert.match(bio, /<details class="resume-detail"/);
   assert.match(bio, /href="\/bio\/"[^>]*aria-current="page"/);
-  assert.match(bio, /href="\/assets\/Rahul_Kejriwal_v2\.1\.pdf"/);
+  assert.match(bio, /href="\/static\/assets\/Rahul_Kejriwal_v2\.1\.pdf"/);
   assert.match(projects, /href="\/projects\/"[^>]*aria-current="page"/);
-  assert.match(projects, /background-image: url\('\/assets\/example\.png'\)/);
+  assert.match(projects, /background-image: url\('\/static\/assets\/example\.png'\)/);
   assert.doesNotMatch(project, /aria-current="page"/);
   for (const html of [project, standalone]) {
     assert.match(html, /href="\/projects\/" class="[^"]*\bactive\b/);

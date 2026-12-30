@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: assets/tsp.jpg
+image: static/assets/tsp.jpg
 title: TSP
 projecturl: https://github.com/kejriwalrahul/TSP
 # All dates must be YYYY-MM-DD format!

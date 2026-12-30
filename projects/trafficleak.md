@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: assets/trafficleak3.jpg
+image: static/assets/trafficleak3.jpg
 title: TrafficLeak
 projecturl: https://github.com/kejriwalrahul/TrafficLeak
 # All dates must be YYYY-MM-DD format!

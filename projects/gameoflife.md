@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: assets/life.gif
+image: static/assets/life.gif
 title: Game of Life
 projecturl: https://kejriwalrahul.github.io/GameOfLife/
 demo: true

@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: assets/regex.png
+image: static/assets/regex.png
 title: Regular Expression Matching
 projecturl: https://github.com/kejriwalrahul/Regular-Expression-Matching
 # All dates must be YYYY-MM-DD format!

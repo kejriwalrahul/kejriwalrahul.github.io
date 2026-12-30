@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: assets/spellcheck.png
+image: static/assets/spellcheck.png
 title: Spell Check
 projecturl: https://github.com/kejriwalrahul/Spell-Check
 # All dates must be YYYY-MM-DD format!

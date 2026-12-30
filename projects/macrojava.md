@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: assets/compiler.jpg
+image: static/assets/compiler.jpg
 title: MacroJava Compiler
 projecturl: https://github.com/kejriwalrahul/minijava-compiler
 # All dates must be YYYY-MM-DD format!

@@ -27,11 +27,12 @@ this setup was added. Update the gem and lockfile together when upgrading.
 - `_data/bio.json`: home-page information, profile links and résumé entries.
 - `_data/site.yml`: page title, résumé label and syntax-highlighting theme.
 - `projects/`: project pages and card metadata in each file's front matter.
-- `assets/`: portraits, project images and downloadable résumé PDFs.
+- `static/assets/`: portraits, project images and downloadable résumé PDFs.
 - `_config.yml`: Jekyll build options and site URL/base path.
 - `_includes/` and `_layouts/`: page presentation.
 - `index.html`, `projects/index.html` and `bio/index.html`: page-specific markup.
-- `css/stylesheet-customizations.scss`: site-specific styling.
+- `static/css/stylesheet-customizations.scss`: site-specific styling.
+- `static/js/`: site JavaScript.
 
 Jekyll reads `_data/` while building, but does not publish the raw data files,
 tests or repository documentation.

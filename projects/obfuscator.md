@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: assets/obfuscation.png
+image: static/assets/obfuscation.png
 title: C Obfuscator
 projecturl: https://github.com/kejriwalrahul/C-Obfuscator
 # All dates must be YYYY-MM-DD format!

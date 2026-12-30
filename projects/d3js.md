@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: assets/VIS.png
+image: static/assets/VIS.png
 title: D3.js Data Visualization Demo
 projecturl: https://kejriwalrahul.github.io/d3js-Visualization-Demo/
 demo: true

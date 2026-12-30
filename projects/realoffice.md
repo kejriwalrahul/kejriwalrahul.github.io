@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: assets/office2.jpg
+image: static/assets/office2.jpg
 title: RealOffice
 projecturl: https://github.com/kejriwalrahul/RealOffice
 # All dates must be YYYY-MM-DD format!

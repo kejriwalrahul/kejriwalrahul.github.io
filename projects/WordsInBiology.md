@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: assets/wordsinbio.jpg
+image: static/assets/wordsinbio.jpg
 title: Words in Biology
 projecturl: https://github.com/kejriwalrahul/Words-in-Biology
 # All dates must be YYYY-MM-DD format!
