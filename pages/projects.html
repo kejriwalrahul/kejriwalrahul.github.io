@@ -6,11 +6,23 @@ navigation: projects
 
 <div style="padding-top: 20px" class="ui container ">
   <h1 class="visually-hidden">Projects</h1>
-  <div class="ui stackable centered four cards">
-    {% assign project_pages = site.data.projects | sort: "date" | reverse %}
-    {% for project in project_pages %}
-      {% unless project.draft %}
-      <a class="card" href="{{ project.projecturl | relative_url }}" style="
+  {% assign project_pages = site.data.projects | where_exp: "project", "project.draft != true" | sort: "date" | reverse %}
+  <nav class="project-areas" aria-label="Project areas">
+    {% for area in site.data.site.project-areas %}
+      {% assign area_projects = project_pages | where: "area", area %}
+      {% if area_projects.size > 0 %}
+      <a href="#{{ area | slugify }}">{{ area | escape }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+  {% for area in site.data.site.project-areas %}
+  {% assign area_projects = project_pages | where: "area", area %}
+  {% if area_projects.size > 0 %}
+  <section class="project-area" id="{{ area | slugify }}" aria-labelledby="{{ area | slugify }}-heading">
+    <h2 class="ui header" id="{{ area | slugify }}-heading">{{ area | escape }}</h2>
+    <div class="ui stackable three cards">
+    {% for project in area_projects %}
+      <a class="card project-card" href="{{ project.projecturl | relative_url }}" style="
           overflow: hidden;
           background-image: url('{{ site.baseurl }}/{{ project.image }}');
           background-repeat: no-repeat;
@@ -20,7 +32,7 @@ navigation: projects
         {% if project.image %}
         <div class="image" style="height: 45px; z-index: 1;"></div>
         {% endif %}
-        <div class="content" style="background-color: rgba(255,255,255,0.9); z-index: 1">
+        <div class="content" style="z-index: 1">
           <span class="header">
             {{ project.title }}
             <span class="ui right floated left aligned">
@@ -37,7 +49,7 @@ navigation: projects
             {{ project.summary }}
           </div>
         </div>
-        <div class="extra content" style="background-color: rgba(255,255,255,0.9); z-index: 1">
+        <div class="extra content" style="z-index: 1">
           <div class="ui mini labels">
             {% for label in project.labels %}
             <div class="ui basic label">{{ label }}</div>
@@ -45,7 +57,9 @@ navigation: projects
           </div>
         </div>
       </a>
-      {% endunless %}
     {% endfor %}
-  </div>
+    </div>
+  </section>
+  {% endif %}
+  {% endfor %}
 </div>

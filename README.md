@@ -39,7 +39,9 @@ tests or repository documentation.
 The shared `section` layout uses a page's `navigation` value (`bio` or
 `projects`) to highlight its menu item. Projects link to the URLs in the data;
 add a separate page if a project needs its own detail page.
-Each project needs a title, `projecturl` and an ISO date (`YYYY-MM-DD`).
+Each project needs a title, `projecturl`, an ISO date (`YYYY-MM-DD`) and an
+`area` listed under `project-areas` in `_data/site.yml`, which also sets the
+section order.
 Set `draft` to `true` to hide a project.
 Résumé sections are grouped in `_includes/bio/`.
 

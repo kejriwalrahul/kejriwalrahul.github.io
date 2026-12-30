@@ -2,6 +2,7 @@
   {
     "image": "static/assets/processor.jpg",
     "title": "3 Stage Pipeline",
+    "area": "Systems & Hardware",
     "projecturl": "https://github.com/kejriwalrahul/3-Stage-Pipeline",
     "date": "2017-02-01",
     "labels": [
@@ -13,6 +14,7 @@
   {
     "image": "static/assets/spellcheck.png",
     "title": "Spell Check",
+    "area": "AI & Natural Language",
     "projecturl": "https://github.com/kejriwalrahul/Spell-Check",
     "date": "2018-03-07",
     "labels": [
@@ -24,6 +26,7 @@
   {
     "image": "static/assets/wordsinbio.jpg",
     "title": "Words in Biology",
+    "area": "AI & Natural Language",
     "projecturl": "https://github.com/kejriwalrahul/Words-in-Biology",
     "date": "2018-04-12",
     "labels": [
@@ -35,6 +38,7 @@
   {
     "image": "static/assets/astar.gif",
     "title": "A* Visualization",
+    "area": "AI & Natural Language",
     "projecturl": "http://kejriwalrahul.github.io/A-Star-Visualization/",
     "demo": true,
     "date": "2016-04-01",
@@ -48,6 +52,7 @@
   {
     "image": "static/assets/VIS.png",
     "title": "D3.js Data Visualization Demo",
+    "area": "Web & Visualization",
     "projecturl": "https://kejriwalrahul.github.io/d3js-Visualization-Demo/",
     "demo": true,
     "date": "2016-10-01",
@@ -61,6 +66,7 @@
   {
     "image": "static/assets/trafficleak3.jpg",
     "title": "DHE-1",
+    "area": "Networks & Security",
     "projecturl": "https://github.com/kejriwalrahul/FHE-1",
     "date": "2017-03-01",
     "labels": [
@@ -72,6 +78,7 @@
   {
     "image": "static/assets/life.gif",
     "title": "Game of Life",
+    "area": "Web & Visualization",
     "projecturl": "https://kejriwalrahul.github.io/GameOfLife/",
     "demo": true,
     "date": "2017-02-01",
@@ -83,6 +90,7 @@
   {
     "image": "static/assets/network2.jpg",
     "title": "Go-Back-N Simulation",
+    "area": "Networks & Security",
     "projecturl": "https://github.com/kejriwalrahul/Go-Back-N-Simulator",
     "date": "2017-02-01",
     "labels": [
@@ -94,6 +102,7 @@
   {
     "image": "static/assets/lib.jpg",
     "title": "Library Management System",
+    "area": "Web & Visualization",
     "projecturl": "https://github.com/kejriwalrahul/Library-Management-System",
     "date": "2016-06-01",
     "labels": [
@@ -106,6 +115,7 @@
   {
     "image": "static/assets/space2.jpg",
     "title": "LunarOrbit",
+    "area": "Web & Visualization",
     "projecturl": "https://kejriwalrahul.github.io/LunarOrbit/",
     "demo": true,
     "date": "2014-10-01",
@@ -117,6 +127,7 @@
   {
     "image": "static/assets/compiler.jpg",
     "title": "MacroJava Compiler",
+    "area": "Programming Languages & Compilers",
     "projecturl": "https://github.com/kejriwalrahul/minijava-compiler",
     "date": "2016-11-01",
     "labels": [
@@ -130,6 +141,7 @@
   {
     "image": "static/assets/obfuscation.png",
     "title": "C Obfuscator",
+    "area": "Programming Languages & Compilers",
     "projecturl": "https://github.com/kejriwalrahul/C-Obfuscator",
     "date": "2016-11-01",
     "labels": [
@@ -144,6 +156,7 @@
   {
     "image": "static/assets/network2.jpg",
     "title": "OSPF Routing Simulation",
+    "area": "Networks & Security",
     "projecturl": "https://github.com/kejriwalrahul/OSPF-Routing-Simulation",
     "date": "2017-04-01",
     "labels": [
@@ -155,6 +168,7 @@
   {
     "image": "static/assets/othello.svg",
     "title": "Othello Bot",
+    "area": "AI & Natural Language",
     "projecturl": "https://github.com/kejriwalrahul/Othello-Bot",
     "date": "2016-10-01",
     "labels": [
@@ -166,6 +180,7 @@
   {
     "image": "static/assets/processor.jpg",
     "title": "Processor-Simulator",
+    "area": "Systems & Hardware",
     "projecturl": "https://github.com/kejriwalrahul/Processor-Simulator",
     "date": "2017-09-01",
     "labels": [
@@ -177,6 +192,7 @@
   {
     "image": "static/assets/office2.jpg",
     "title": "RealOffice",
+    "area": "Web & Visualization",
     "projecturl": "https://github.com/kejriwalrahul/RealOffice",
     "date": "2017-03-01",
     "labels": [
@@ -191,6 +207,7 @@
   {
     "image": "static/assets/regex.png",
     "title": "Regular Expression Matching",
+    "area": "Programming Languages & Compilers",
     "projecturl": "https://github.com/kejriwalrahul/Regular-Expression-Matching",
     "date": "2016-05-01",
     "labels": [
@@ -202,6 +219,7 @@
   {
     "image": "static/assets/shell.png",
     "title": "Shell",
+    "area": "Systems & Hardware",
     "projecturl": "https://github.com/kejriwalrahul/Shell",
     "date": "2016-09-01",
     "labels": [
@@ -213,6 +231,7 @@
   {
     "image": "static/assets/network2.jpg",
     "title": "Slotted Aloha Simulation",
+    "area": "Networks & Security",
     "projecturl": "https://github.com/kejriwalrahul/Slotted-Aloha-Simulator",
     "date": "2017-03-01",
     "labels": [
@@ -224,6 +243,7 @@
   {
     "image": "static/assets/trafficleak3.jpg",
     "title": "TrafficLeak",
+    "area": "Networks & Security",
     "projecturl": "https://github.com/kejriwalrahul/TrafficLeak",
     "date": "2017-11-01",
     "labels": [
@@ -237,6 +257,7 @@
   {
     "image": "static/assets/tsp.jpg",
     "title": "TSP",
+    "area": "AI & Natural Language",
     "projecturl": "https://github.com/kejriwalrahul/TSP",
     "date": "2016-10-01",
     "labels": [

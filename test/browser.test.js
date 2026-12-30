@@ -169,6 +169,12 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       check(doc.querySelector('.ui.cards > .card').style.backgroundImage.includes('/static/assets/'),
         'project image does not use the static asset path');
       check(doc.documentElement.dataset.theme === 'dark', 'theme did not persist across navigation');
+      check(win.getComputedStyle(doc.querySelector('.project-card > .content')).backgroundColor ===
+        'rgba(27, 39, 51, 0.9)', 'dark project card text panel is not translucent');
+      const areaLinks = [...doc.querySelectorAll('.project-areas a')];
+      check(areaLinks.length === 5 && areaLinks.every((link) =>
+        doc.querySelector(link.getAttribute('href') + '.project-area .card')),
+        'project area links do not match the sections');
       check(doc.querySelector('nav a[aria-current="page"]').textContent.trim() === 'Projects',
         'projects navigation not marked current');
       const nav = doc.querySelector('nav a[aria-current="page"]').getBoundingClientRect();

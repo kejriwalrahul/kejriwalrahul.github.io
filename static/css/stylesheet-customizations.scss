@@ -334,8 +334,57 @@ body.home-page {
   outline-offset: 3px;
 }
 
+.project-areas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+
+  a {
+    padding: 8px 16px;
+    border: 1px solid #c5d1dc;
+    border-radius: 999px;
+    color: #1b2633;
+    font-weight: 600;
+
+    &:hover,
+    &:focus-visible {
+      background: #eef3f8;
+      color: #1b2633;
+    }
+  }
+}
+
+.project-area {
+  margin-top: 32px;
+
+  > h2.ui.header {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #dde3ea;
+  }
+}
+
+.ui.cards > .project-card > .content {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
 html[data-theme="dark"] {
   color-scheme: dark;
+}
+
+html[data-theme="dark"] .project-areas a {
+  border-color: #526476;
+  color: #e5eaf0;
+
+  &:hover,
+  &:focus-visible {
+    background: #243746;
+    color: #fff;
+  }
+}
+
+html[data-theme="dark"] .project-area > h2.ui.header {
+  border-color: #34475a;
 }
 
 html[data-theme="dark"] body {
@@ -392,6 +441,11 @@ html[data-theme="dark"] .ui.card > .extra,
 html[data-theme="dark"] .ui.cards > .card > .extra {
   background-color: #1b2733 !important;
   color: #e5eaf0;
+}
+
+// Let project artwork show through, matching light mode.
+html[data-theme="dark"] .ui.cards > .card.project-card > .content {
+  background-color: rgba(27, 39, 51, 0.9) !important;
 }
 
 html[data-theme="dark"] .ui.menu .item,
