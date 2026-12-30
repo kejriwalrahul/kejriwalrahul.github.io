@@ -66,6 +66,7 @@ test('home, resume and project pages render their data', (t) => {
   assert.doesNotMatch(home, /data-theme-toggle/);
   for (const html of [bio, projects, project, missing]) {
     assert.match(html, /<nav\b[\s\S]*data-theme-toggle[\s\S]*<\/nav>/);
+    assert.match(html, /<a href="\/artifacts\/" class="item">Artifacts<\/a>/);
   }
   for (const html of [home, bio, projects, project, missing]) {
     assert.match(html, /<html lang="en">/);
@@ -101,6 +102,7 @@ test('home, resume and project pages render their data', (t) => {
   const prefixedProjects = fs.readFileSync(path.join(destination, 'projects/index.html'), 'utf8');
   assert.match(prefixedProjects, /href="\/portfolio\/projects\/internal\.html"/);
   assert.match(prefixedProjects, /href="https:\/\/example\.com\/project"/);
+  assert.match(prefixedProjects, /href="\/artifacts\/" class="item">Artifacts<\/a>/);
   const prefixedMissing = fs.readFileSync(path.join(destination, '404.html'), 'utf8');
   assert.match(prefixedMissing, /href="\/portfolio\/">home<\/a>/);
 

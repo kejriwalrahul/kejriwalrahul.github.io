@@ -74,6 +74,16 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       const brand = doc.querySelector('nav .brand');
       const brandImage = brand.querySelector('img').getBoundingClientRect();
       const brandName = brand.querySelector('span').getBoundingClientRect();
+      const artifacts = doc.querySelector('nav a[href="/artifacts/"]');
+      check(artifacts && artifacts.textContent.trim() === 'Artifacts', 'artifacts tab missing');
+      check(parseFloat(win.getComputedStyle(brand).borderRadius) >= 20, 'navbar brand is not a pill');
+      if (width === 1280) {
+        const projectsTab = doc.querySelector('nav a[href="/projects/"]').getBoundingClientRect();
+        check(projectsTab.left - brand.getBoundingClientRect().right < 25,
+          'navbar tabs are not aligned next to the brand');
+        check(Math.abs((projectsTab.top + projectsTab.bottom) - (brandImage.top + brandImage.bottom)) < 3,
+          'navbar tabs and brand are not vertically aligned');
+      }
       check(Math.abs((brandImage.top + brandImage.bottom) - (brandName.top + brandName.bottom)) < 2,
         'navbar portrait and name are not aligned');
       check(brand.querySelector('span').scrollWidth <= brandName.width + 1,
@@ -81,6 +91,9 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
         ', items ' + [...brand.parentElement.children].map((el) => el.getBoundingClientRect().width).join(','));
       check(toggle.getBoundingClientRect().width >= 44 && toggle.getBoundingClientRect().height >= 44,
         'theme toggle target is too small');
+      check(parseFloat(win.getComputedStyle(toggle.querySelector('.theme-icon-moon')).strokeWidth) >= 2.4,
+        'theme icon is too thin');
+      check(win.getComputedStyle(toggle).color === 'rgb(27, 38, 51)', 'light theme icon contrast missing');
       toggle.click();
       check(toggle.getAttribute('aria-pressed') === 'true', 'dark mode state not announced');
       check(win.getComputedStyle(doc.querySelector('nav')).backgroundColor === 'rgb(24, 34, 45)',
@@ -91,6 +104,7 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
         'dark navbar active text is not legible');
       check(win.getComputedStyle(doc.querySelector('.theme-icon-sun')).display !== 'none',
         'dark mode icon missing');
+      check(win.getComputedStyle(toggle).color === 'rgb(244, 247, 250)', 'dark theme icon contrast missing');
       win = await navigate(brand);
       doc = win.document;
       check(!doc.querySelector('[data-theme-toggle]'), 'home unexpectedly has a theme toggle');
