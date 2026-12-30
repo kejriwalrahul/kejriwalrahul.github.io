@@ -1,7 +1,7 @@
-{% if site.data.bio.work %}
+{% if site.data.bio.pors %}
 <div class="row">
   <div class="two wide column">
-    <h3 class="ui left aligned header no-bottom">Positions of Responsibility</h3>
+    <h2 class="ui left aligned header no-bottom">Positions of Responsibility</h2>
   </div>
 
   <div class="fourteen wide column no-bottom">
@@ -9,31 +9,20 @@
 
     <div class="ui grid">
       <div class="twelve wide column {% if forloop.index != forloop.length %}no-bottom{% endif %}">
-        <div class="ui accordion">
-          <div class="title {% if forloop.index == 1 %}active{% endif %}">
-            <table class="ui no-bottom">
-              <tr>
-                <td style="vertical-align: top;"><i class="dropdown icon"></i></td>
-                <td><b>{{ entry.position }}</b></td>
-              </tr>
-            </table>
-            <p class="ui no-bottom" style="margin-left: 1.5em;">{{ entry.company }}</p>
-            <p class="ui no-bottom" style="margin-left: 1.5em;"><a href="{{ entry.website }}" target="_blank">{{ entry.website | remove: "http://" | remove: "https://"
-              }}</a></p>
-          </div>
-          <div class="content {% if forloop.index == 1 %}active{% endif %}">
-            <p class="transition hidden">
-              <p class="ui no-bottom">{{ entry.summary }}</p>
-              {% if entry.highlights %}
-              <ul style="margin: 0px;">
-                {% for highlight in entry.highlights %}
-                <li>{{ highlight }}</li>
-                {% endfor %}
-              </ul>
-              {% endif %}
-            </p>
-          </div>
-        </div>
+        <details class="resume-detail" {% if forloop.first %}open{% endif %}>
+          <summary><b>{{ entry.position }}</b><span>{{ entry.company }}</span></summary>
+          <p class="ui no-bottom">{{ entry.summary }}</p>
+          {% if entry.highlights %}
+          <ul style="margin: 0px;">
+            {% for highlight in entry.highlights %}
+            <li>{{ highlight }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </details>
+        {% if entry.website %}
+        <p class="ui no-bottom resume-website"><a href="{{ entry.website }}" target="_blank" rel="noopener noreferrer">{{ entry.website | remove: "http://" | remove: "https://" }}</a></p>
+        {% endif %}
       </div>
       <div class="four wide right aligned column no-bottom">
         <p class="ui no-bottom"><b>

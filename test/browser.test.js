@@ -1,0 +1,137 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const os = require('node:os');
+const path = require('node:path');
+const { execFile, spawnSync } = require('node:child_process');
+const { promisify } = require('node:util');
+const test = require('node:test');
+
+const root = path.join(__dirname, '..');
+const execFileAsync = promisify(execFile);
+
+test('navigation, dark mode and responsive layouts work in a browser', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-browser-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const site = path.join(tmp, 'site');
+  const build = spawnSync('bundle', ['exec', 'jekyll', 'build', '--destination', site], {
+    cwd: root, encoding: 'utf8'
+  });
+  assert.equal(build.status, 0, build.stderr || build.stdout);
+
+  fs.writeFileSync(path.join(site, 'browser-check.html'), `<!doctype html>
+<html><body data-result="running">
+<iframe id="site" title="Site under test"></iframe>
+<script>
+  const frame = document.getElementById('site');
+  const check = (condition, message) => { if (!condition) throw new Error(message); };
+  const load = (url) => new Promise((resolve) => {
+    frame.onload = () => resolve(frame.contentWindow);
+    frame.src = url;
+  });
+  const navigate = (link) => new Promise((resolve) => {
+    frame.onload = () => resolve(frame.contentWindow);
+    link.click();
+  });
+  const fits = (win, page) => {
+    const doc = win.document.documentElement;
+    const overflow = [...doc.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().right > doc.clientWidth + 1)
+      .map((el) => el.tagName + '.' + el.className).slice(0, 5).join(', ');
+    check(doc.scrollWidth <= doc.clientWidth + 1,
+      page + ' has horizontal overflow at ' + doc.clientWidth + ': ' + overflow);
+  };
+  (async () => {
+    for (const [width, height] of [[320, 568], [390, 844], [1280, 800]]) {
+      localStorage.clear();
+      frame.style.width = width + 'px';
+      frame.style.height = height + 'px';
+      let win = await load('/');
+      let doc = win.document;
+      fits(win, 'home');
+      if (width === 390) {
+        check(doc.documentElement.scrollHeight <= doc.documentElement.clientHeight + 1,
+          'home unnecessarily scrolls at 390x844: ' + doc.documentElement.scrollHeight + '/' + doc.documentElement.clientHeight);
+      }
+      check(doc.querySelector('main h1') && doc.querySelector('.home-portrait img').alt,
+        'home needs a heading and portrait description');
+      const portrait = doc.querySelector('.home-portrait').getBoundingClientRect();
+      const card = doc.querySelector('.home-profile-card').getBoundingClientRect();
+      check(Math.abs((portrait.left + portrait.right) - (card.left + card.right)) < 2,
+        'portrait is not centered on the card');
+      const toggle = doc.querySelector('[data-theme-toggle]');
+      toggle.click();
+      check(toggle.getAttribute('aria-pressed') === 'true', 'dark mode state not announced');
+      check(win.getComputedStyle(doc.body).backgroundColor === 'rgb(17, 24, 32)', 'dark background missing');
+      check(win.getComputedStyle(doc.querySelector('.home-portrait img')).borderTopColor === 'rgb(255, 255, 255)',
+        'dark portrait border missing');
+      check(win.getComputedStyle(doc.querySelector('#links-container i')).backgroundColor === 'rgba(0, 0, 0, 0)',
+        'dark profile icons have a background');
+      win = await navigate(doc.querySelector('a[href="/projects/"]'));
+      doc = win.document;
+      fits(win, 'projects');
+      check(doc.documentElement.dataset.theme === 'dark', 'theme did not persist across navigation');
+      check(doc.querySelector('nav a[aria-current="page"]').textContent.trim() === 'Projects',
+        'projects navigation not marked current');
+      const nav = doc.querySelector('nav a[aria-current="page"]').getBoundingClientRect();
+      const button = doc.querySelector('[data-theme-toggle]').getBoundingClientRect();
+      check(nav.right <= button.left || nav.bottom <= button.top || nav.top >= button.bottom,
+        'theme toggle overlaps project navigation');
+      win = await navigate(doc.querySelector('nav a[href="/bio/"]'));
+      doc = win.document;
+      fits(win, 'resume');
+      check(doc.querySelector('nav a[aria-current="page"]').textContent.trim() === 'Resume',
+        'resume navigation not marked current');
+      const detail = doc.querySelector('details.resume-detail');
+      check(detail && detail.querySelector('summary'), 'resume disclosure missing');
+      const wasOpen = detail.open;
+      detail.querySelector('summary').click();
+      check(detail.open !== wasOpen, 'resume disclosure did not toggle');
+      const courses = [...doc.querySelectorAll('details')].find((item) => item.textContent.includes('Course Work'));
+      check(courses, 'course disclosure missing');
+      courses.open = true;
+      check(win.getComputedStyle(courses.querySelector('th')).backgroundColor === 'rgba(0, 0, 0, 0)',
+        'course table header obscures dark-mode text');
+      doc.querySelector('[data-theme-toggle]').click();
+      check(doc.documentElement.dataset.theme === 'light', 'could not switch back to light mode');
+    }
+    document.body.dataset.result = 'pass';
+  })().catch((error) => {
+    document.body.dataset.result = 'fail';
+    document.body.appendChild(document.createTextNode(error.message));
+  });
+</script></body></html>`);
+
+  const server = http.createServer((request, response) => {
+    const url = new URL(request.url, 'http://localhost');
+    const relative = decodeURIComponent(url.pathname).replace(/^\/+/, '');
+    let file = path.resolve(site, relative);
+    if (!file.startsWith(site + path.sep) && file !== site) {
+      response.writeHead(403).end();
+      return;
+    }
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    fs.readFile(file, (error, content) => {
+      if (error) {
+        response.writeHead(404).end();
+        return;
+      }
+      const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
+      response.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
+      response.end(content);
+    });
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+
+  const browser = process.env.CHROME_BIN || 'google-chrome';
+  const { stdout } = await execFileAsync(browser, [
+    '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
+    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+    '--user-data-dir=' + path.join(tmp, 'chrome'),
+    '--virtual-time-budget=15000', '--dump-dom',
+    'http://127.0.0.1:' + server.address().port + '/browser-check.html'
+  ], { timeout: 60000, maxBuffer: 1024 * 1024 });
+  const result = stdout.match(/<body data-result="(pass|fail|running)">/);
+  const message = stdout.match(/<\/script>([^<]*)<\/body>/);
+  assert.equal(result && result[1], 'pass', message && message[1] || 'Browser check did not finish');
+});

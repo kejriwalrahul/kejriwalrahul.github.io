@@ -4,9 +4,11 @@ layout: default
 
 {% include menubar.html %}
 
-<article class="ui text container" style="margin-top: 20px; margin-bottom: 20px">
+<main id="main-content" class="ui text container" style="margin-top: 20px; margin-bottom: 20px">
+<article>
   <h1>{{ page.title | escape }}</h1>
   <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_string }}</time>
   <hr>
   {{ content }}
 </article>
+</main>

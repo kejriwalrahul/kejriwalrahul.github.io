@@ -1,19 +1,14 @@
-{% if site.data.bio.skills %}
+{% if site.data.bio.courses %}
 <div class="row">
-  <div class="ui accordion fourteen wide column no-bottom" style="width: 100%;">
-    <div class="title">
-      <div class="two wide column">
-        <h3 class="ui left aligned header no-bottom"><i class="dropdown icon"></i>Course Work</h3>
-      </div>
-    </div>
-
-    <div class="content">
+  <div class="fourteen wide column no-bottom" style="width: 100%;">
+    <details class="resume-detail">
+      <summary><h2 class="ui left aligned header no-bottom">Course Work</h2></summary>
       <table class="ui celled table" style="width: 74%; margin: auto; background-color: transparent; border-color: transparent;">
         {% for key in site.data.bio.courses %}
           <tr>
-            <td style="width: 20%; border-color: transparent;">
-              <h4 class="ui left aligned header no-bottom">{{key[0]}}</h4>
-            </td>
+            <th scope="row" style="width: 20%; border-color: transparent; background-color: transparent;">
+              <span class="ui left aligned header no-bottom">{{key[0]}}</span>
+            </th>
             <td style="width: 80%; border-color: transparent;">
               {% for course in key[1] %}
                   {{ course }}{% if forloop.index != forloop.length %},{% endif %}
@@ -27,7 +22,7 @@
           </td>
         </tr>
       </table>
-    </div>
+    </details>
   </div>
 </div>
 {% endif %}
