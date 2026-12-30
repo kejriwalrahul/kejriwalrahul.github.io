@@ -41,7 +41,7 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       page + ' has horizontal overflow at ' + doc.clientWidth + ': ' + overflow);
   };
   (async () => {
-    for (const [width, height] of [[320, 568], [390, 844], [1280, 800]]) {
+    for (const [width, height] of [[320, 568], [390, 844], [600, 800], [601, 800], [1280, 800]]) {
       localStorage.clear();
       frame.style.width = width + 'px';
       frame.style.height = height + 'px';
@@ -77,13 +77,13 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       const artifacts = doc.querySelector('nav a[href="/artifacts/"]');
       check(artifacts && artifacts.textContent.trim() === 'Artifacts', 'artifacts tab missing');
       check(parseFloat(win.getComputedStyle(brand).borderRadius) >= 20, 'navbar brand is not a pill');
-      check(brandImage.width >= 42 && parseFloat(win.getComputedStyle(brand).fontSize) >= 15.9,
+      check(brandImage.width >= (width <= 370 ? 34 : 42) && parseFloat(win.getComputedStyle(brand).fontSize) >= 15.9,
         'navbar brand is too small');
       for (const link of doc.querySelectorAll('nav a.item:not(.brand)')) {
         const style = win.getComputedStyle(link);
         const bounds = link.getBoundingClientRect();
         const toggleBounds = toggle.getBoundingClientRect();
-        check(parseFloat(style.fontSize) >= 15.9 && parseInt(style.fontWeight, 10) >= 600,
+        check(parseFloat(style.fontSize) >= (width <= 370 ? 13.9 : 15.9) && parseInt(style.fontWeight, 10) >= 600,
           'navbar tab is not prominent enough');
         check(bounds.right <= toggleBounds.left || bounds.bottom <= toggleBounds.top || bounds.top >= toggleBounds.bottom,
           'navbar tab overlaps theme toggle');
@@ -95,11 +95,16 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
         check(Math.abs((projectsTab.top + projectsTab.bottom) - (brandImage.top + brandImage.bottom)) < 3,
           'navbar tabs and brand are not vertically aligned');
       }
-      check(Math.abs((brandImage.top + brandImage.bottom) - (brandName.top + brandName.bottom)) < 2,
-        'navbar portrait and name are not aligned');
-      check(brand.querySelector('span').scrollWidth <= brandName.width + 1,
-        'navbar name is clipped at ' + width + ': ' + brand.querySelector('span').scrollWidth + '/' + brandName.width +
-        ', items ' + [...brand.parentElement.children].map((el) => el.getBoundingClientRect().width).join(','));
+      const name = brand.querySelector('span');
+      if (width <= 600) {
+        check(brandName.width <= 1 && win.getComputedStyle(name).position === 'absolute' &&
+          win.getComputedStyle(name).visibility === 'visible' && name.textContent.trim(),
+          'mobile navbar name is not visually hidden while retaining its label');
+      } else {
+        check(Math.abs((brandImage.top + brandImage.bottom) - (brandName.top + brandName.bottom)) < 2,
+          'navbar portrait and name are not aligned');
+        check(name.scrollWidth <= brandName.width + 1, 'navbar name is clipped');
+      }
       check(toggle.getBoundingClientRect().width >= 44 && toggle.getBoundingClientRect().height >= 44,
         'theme toggle target is too small');
       check(parseFloat(win.getComputedStyle(toggle.querySelector('.theme-icon-moon')).strokeWidth) >= 2.4,

@@ -253,25 +253,44 @@ body.home-page {
   display: none;
 }
 
-@media (max-width: 520px) {
-  .ui.secondary.pointing.menu.site-navigation {
-    display: grid;
-    grid-template-columns: repeat(3, max-content) minmax(0, 1fr) 58px;
-  }
-
+@media (max-width: 600px) {
   .ui.secondary.pointing.menu.site-navigation .brand.item {
-    grid-column: 1 / -1;
-    justify-self: start;
+    gap: 0;
+    padding: 0.3rem;
   }
 
-  .ui.secondary.pointing.menu.site-navigation > .item {
+  .site-navigation .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .ui.secondary.pointing.menu.site-navigation > .item:not(.brand) {
     padding-left: 0.5em;
     padding-right: 0.5em;
   }
+}
+
+@media (max-width: 370px) {
+  .ui.secondary.pointing.menu.site-navigation .brand.item {
+    margin-left: 0.3rem;
+    margin-right: 0.3rem;
+  }
+
+  .ui.menu.site-navigation .brand.item > img.ui.avatar.image {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ui.secondary.pointing.menu.site-navigation > .item:not(.brand) {
+    padding-left: 0.3em;
+    padding-right: 0.3em;
+    font-size: 1rem;
+  }
 
   .site-navigation .theme-toggle {
-    grid-column: 5;
-    margin: 0 0.5rem;
+    margin-right: 0.2rem;
   }
 }
 
