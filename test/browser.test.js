@@ -84,6 +84,20 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
         'selected tab shading is not inset and rounded');
       check(win.getComputedStyle(doc.querySelector('nav a[href="/bio/"]')).backgroundColor === 'rgba(0, 0, 0, 0)',
         'unselected navbar tab is shaded');
+      const resumeTab = doc.querySelector('nav a[href="/bio/"]');
+      check(win.getComputedStyle(resumeTab, '::before').backgroundColor === 'rgba(0, 0, 0, 0)',
+        'unselected navbar tab has visible shading');
+      resumeTab.focus();
+      check(resumeTab.matches(':focus-visible'), 'keyboard focus is not visible on navbar tab');
+      check(win.getComputedStyle(resumeTab, '::before').backgroundColor === 'rgb(242, 246, 250)' &&
+        win.getComputedStyle(resumeTab).color === 'rgb(27, 38, 51)',
+        'light navbar focus styling missing');
+      resumeTab.blur();
+      const selectedTab = doc.querySelector('nav .active.item');
+      selectedTab.focus();
+      check(win.getComputedStyle(selectedTab, '::before').backgroundColor === 'rgb(238, 243, 248)',
+        'light selected tab shading changed on focus');
+      selectedTab.blur();
       check(parseFloat(win.getComputedStyle(brand).borderRadius) >= 20, 'navbar brand is not a pill');
       check(brandImage.width >= (width <= 370 ? 34 : 42) && parseFloat(win.getComputedStyle(brand).fontSize) >= 15.9,
         'navbar brand is too small');
@@ -128,6 +142,15 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
         'dark navbar selected tab shading missing');
       check(win.getComputedStyle(doc.querySelector('nav .active.item')).color === 'rgb(255, 255, 255)',
         'dark navbar active text is not legible');
+      resumeTab.focus();
+      check(win.getComputedStyle(resumeTab, '::before').backgroundColor === 'rgb(36, 55, 70)' &&
+        win.getComputedStyle(resumeTab).color === 'rgb(244, 247, 250)',
+        'dark navbar focus styling missing or text is not legible');
+      resumeTab.blur();
+      selectedTab.focus();
+      check(win.getComputedStyle(selectedTab, '::before').backgroundColor === 'rgb(42, 64, 84)',
+        'dark selected tab shading changed on focus');
+      selectedTab.blur();
       check(win.getComputedStyle(doc.querySelector('.theme-icon-sun')).display !== 'none',
         'dark mode icon missing');
       check(win.getComputedStyle(toggle).color === 'rgb(244, 247, 250)', 'dark theme icon contrast missing');
