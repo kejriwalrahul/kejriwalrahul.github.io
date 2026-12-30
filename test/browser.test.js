@@ -77,6 +77,17 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       const artifacts = doc.querySelector('nav a[href="/artifacts/"]');
       check(artifacts && artifacts.textContent.trim() === 'Artifacts', 'artifacts tab missing');
       check(parseFloat(win.getComputedStyle(brand).borderRadius) >= 20, 'navbar brand is not a pill');
+      check(brandImage.width >= 42 && parseFloat(win.getComputedStyle(brand).fontSize) >= 15.9,
+        'navbar brand is too small');
+      for (const link of doc.querySelectorAll('nav a.item:not(.brand)')) {
+        const style = win.getComputedStyle(link);
+        const bounds = link.getBoundingClientRect();
+        const toggleBounds = toggle.getBoundingClientRect();
+        check(parseFloat(style.fontSize) >= 15.9 && parseInt(style.fontWeight, 10) >= 600,
+          'navbar tab is not prominent enough');
+        check(bounds.right <= toggleBounds.left || bounds.bottom <= toggleBounds.top || bounds.top >= toggleBounds.bottom,
+          'navbar tab overlaps theme toggle');
+      }
       if (width === 1280) {
         const projectsTab = doc.querySelector('nav a[href="/projects/"]').getBoundingClientRect();
         check(projectsTab.left - brand.getBoundingClientRect().right < 25,

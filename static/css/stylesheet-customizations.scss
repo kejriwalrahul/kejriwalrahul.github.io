@@ -169,7 +169,7 @@ body.home-page {
 }
 
 .ui.secondary.pointing.menu.site-navigation {
-  min-height: 60px;
+  min-height: 70px;
   margin: 0;
   align-items: stretch;
   background: #fff;
@@ -183,18 +183,21 @@ body.home-page {
 .ui.secondary.pointing.menu.site-navigation > .item:not(.brand) {
   align-self: stretch;
   align-items: center;
+  font-size: 1.142857rem;
+  font-weight: 600;
 }
 
 .ui.secondary.pointing.menu.site-navigation .brand.item {
   flex: 0 0 auto;
   align-self: center;
-  gap: 0.55rem;
+  gap: 0.7rem;
   margin: 0.4rem 0.65rem;
-  padding: 0.25rem 0.8rem 0.25rem 0.25rem;
+  padding: 0.3rem 1rem 0.3rem 0.3rem;
   border: 0;
   border-radius: 999px;
   background: #f0f3f5;
   box-shadow: inset 0 0 0 1px #dce2e7;
+  font-size: 1.142857rem;
   font-weight: 600;
 }
 
@@ -204,8 +207,8 @@ body.home-page {
 
 .ui.menu.site-navigation .brand.item > img.ui.avatar.image {
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   margin: 0;
   object-fit: cover;
 }
