@@ -30,7 +30,7 @@ this setup was added. Update the gem and lockfile together when upgrading.
 - `static/assets/`: portraits, project images and downloadable résumé PDFs.
 - `_config.yml`: Jekyll build options and site URL/base path.
 - `_includes/` and `_layouts/`: page presentation.
-- `index.html`, `projects/index.html` and `bio/index.html`: page-specific markup.
+- `pages/`: page-specific markup, with permalinks preserving the site's URLs.
 - `static/css/stylesheet-customizations.scss`: site-specific styling.
 - `static/js/`: site JavaScript.
 
@@ -41,6 +41,7 @@ The shared `section` layout uses a page's `navigation` value (`bio` or
 add a separate page if a project needs its own detail page.
 Each project needs a title, `projecturl` and an ISO date (`YYYY-MM-DD`).
 Set `draft` to `true` to hide a project.
+Résumé sections are grouped in `_includes/bio/`.
 
 ## Write a blog post
 

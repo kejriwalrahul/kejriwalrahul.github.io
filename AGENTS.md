@@ -2,7 +2,7 @@
 
 - Work on a feature branch and submit changes through a pull request; do not push directly to `master`.
 - Preview changes with `bundle exec jekyll serve` and share the forwarded preview URL for review.
-- Keep site content in `_data/`, `projects/` and other content directories; keep presentation in `_includes/`, `_layouts/` and `static/css/`.
+- Keep site content in `_data/` and other content directories; keep presentation in `pages/`, `_includes/`, `_layouts/` and `static/css/`.
 - Avoid editing vendored files in `static/css/semantic-ui/` unless a change specifically requires it.
 - Before opening or updating a pull request, run:
 
