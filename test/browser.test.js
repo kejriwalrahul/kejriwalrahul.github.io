@@ -112,6 +112,8 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       const brandName = brand.querySelector('span').getBoundingClientRect();
       const artifacts = doc.querySelector('nav a[href="/artifacts/"]');
       check(artifacts && artifacts.textContent.trim() === 'Artifacts', 'artifacts tab missing');
+      check([...doc.querySelectorAll('nav a.item:not(.brand)')].map((link) => link.textContent.trim()).join(',') ===
+        'Resume,Projects,Artifacts', 'navbar tabs are not in the expected order');
       const activeShade = win.getComputedStyle(doc.querySelector('nav .active.item'), '::before');
       check(activeShade.display !== 'none' && activeShade.backgroundColor === 'rgb(238, 243, 248)',
         'light navbar selected tab shading missing');
@@ -147,10 +149,10 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
           'navbar tab overlaps theme toggle');
       }
       if (width === 1280) {
-        const projectsTab = doc.querySelector('nav a[href="/projects/"]').getBoundingClientRect();
-        check(projectsTab.left - brand.getBoundingClientRect().right < 25,
+        const firstTab = doc.querySelector('nav a[href="/bio/"]').getBoundingClientRect();
+        check(firstTab.left - brand.getBoundingClientRect().right < 25,
           'navbar tabs are not aligned next to the brand');
-        check(Math.abs((projectsTab.top + projectsTab.bottom) - (brandImage.top + brandImage.bottom)) < 3,
+        check(Math.abs((firstTab.top + firstTab.bottom) - (brandImage.top + brandImage.bottom)) < 3,
           'navbar tabs and brand are not vertically aligned');
       }
       const name = brand.querySelector('span');
