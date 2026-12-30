@@ -48,6 +48,9 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       let win = await load('/');
       let doc = win.document;
       fits(win, 'home');
+      const socialLinks = (node) => [...node.querySelectorAll('a')].map((link) =>
+        [link.getAttribute('href'), link.getAttribute('aria-label')]);
+      const homeLinks = socialLinks(doc.querySelector('#links-container'));
       const iconFonts = await doc.fonts.load('16px Icons');
       check(iconFonts.length > 0 && iconFonts.every((font) => font.status === 'loaded'),
         'icon font did not load');
@@ -85,6 +88,13 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       win = await navigate(doc.querySelector('nav a[href="/bio/"]'));
       doc = win.document;
       fits(win, 'resume');
+      const footer = doc.querySelector('.myfooter');
+      check(footer && JSON.stringify(socialLinks(footer)) === JSON.stringify(homeLinks),
+        'footer and home social links differ');
+      const footerIcon = footer.querySelector('.icon-color');
+      check(parseFloat(win.getComputedStyle(footerIcon).fontSize) ===
+        2 * parseFloat(win.getComputedStyle(footerIcon.parentElement).fontSize),
+        'footer icon size changed');
       check((await fetch(doc.querySelector('a[download]').href, { method: 'HEAD' })).ok,
         'resume PDF did not load');
       check(doc.querySelector('nav a[aria-current="page"]').textContent.trim() === 'Resume',

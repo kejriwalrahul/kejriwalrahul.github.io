@@ -13,7 +13,7 @@ test('home, resume and project pages render their data', (t) => {
   const source = path.join(tmp, 'source');
   const destination = path.join(tmp, 'site');
   fs.mkdirSync(source);
-  for (const entry of ['_config.yml', '_data', '_includes', '_layouts', 'index.html', '404.md', 'bio']) {
+  for (const entry of ['_config.yml', '_data', '_includes', '_layouts', 'pages']) {
     fs.cpSync(path.join(root, entry), path.join(source, entry), { recursive: true });
   }
   for (const entry of ['AGENTS.md', 'README.md', 'Gemfile', 'Gemfile.lock']) {
@@ -38,7 +38,6 @@ test('home, resume and project pages render their data', (t) => {
   ];
   fs.writeFileSync(projectPath, JSON.stringify(fixtures));
   fs.mkdirSync(path.join(source, 'projects'));
-  fs.copyFileSync(path.join(root, 'projects/index.html'), path.join(source, 'projects/index.html'));
   fs.writeFileSync(path.join(source, 'projects/internal.md'),
     '---\nlayout: section\nnavigation: projects\ntitle: Internal project\n---\nProject detail.\n');
 
@@ -55,6 +54,10 @@ test('home, resume and project pages render their data', (t) => {
   const projects = fs.readFileSync(path.join(destination, 'projects/index.html'), 'utf8');
   const project = fs.readFileSync(path.join(destination, 'projects/internal.html'), 'utf8');
   const missing = fs.readFileSync(path.join(destination, '404.html'), 'utf8');
+  assert.match(missing, /<h1># Error 404<\/h1>/);
+  assert.match(missing, /href="\/">home<\/a>/);
+  assert.equal((missing.match(/<main\b/g) || []).length, 1);
+  assert.ok(!fs.existsSync(path.join(destination, 'pages')));
   assert.match(home, /<h1 class="header">Test Owner<\/h1>/);
   assert.match(home, /alt="Portrait of Test Owner"/);
   assert.match(home, /src="\/static\/assets\/mypic2\.jpeg"/);
@@ -94,6 +97,8 @@ test('home, resume and project pages render their data', (t) => {
   const prefixedProjects = fs.readFileSync(path.join(destination, 'projects/index.html'), 'utf8');
   assert.match(prefixedProjects, /href="\/portfolio\/projects\/internal\.html"/);
   assert.match(prefixedProjects, /href="https:\/\/example\.com\/project"/);
+  const prefixedMissing = fs.readFileSync(path.join(destination, '404.html'), 'utf8');
+  assert.match(prefixedMissing, /href="\/portfolio\/">home<\/a>/);
 
   fs.writeFileSync(projectPath, JSON.stringify([fixtures[2]]));
   build();

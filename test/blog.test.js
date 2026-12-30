@@ -13,7 +13,7 @@ test('posts render at blog URLs while drafts remain unpublished', (t) => {
   const source = path.join(tmp, 'source');
   const destination = path.join(tmp, 'site');
   fs.mkdirSync(source);
-  for (const entry of ['_config.yml', '_data', '_includes', '_layouts', 'index.html']) {
+  for (const entry of ['_config.yml', '_data', '_includes', '_layouts', 'pages']) {
     fs.cpSync(path.join(root, entry), path.join(source, entry), { recursive: true });
   }
   fs.mkdirSync(path.join(source, '_posts'));
