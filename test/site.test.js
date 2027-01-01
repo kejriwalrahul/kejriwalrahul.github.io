@@ -56,6 +56,7 @@ test('home, resume and project pages render their data', (t) => {
 
   const home = fs.readFileSync(path.join(destination, 'index.html'), 'utf8');
   const bio = fs.readFileSync(path.join(destination, 'bio/index.html'), 'utf8');
+  const resumePreview = fs.readFileSync(path.join(destination, 'bio/preview/index.html'), 'utf8');
   const projects = fs.readFileSync(path.join(destination, 'projects/index.html'), 'utf8');
   const project = fs.readFileSync(path.join(destination, 'projects/internal.html'), 'utf8');
   const missing = fs.readFileSync(path.join(destination, '404.html'), 'utf8');
@@ -89,6 +90,11 @@ test('home, resume and project pages render their data', (t) => {
   assert.match(bio, /<details class="resume-detail"/);
   assert.match(bio, /href="\/bio\/"[^>]*aria-current="page"/);
   assert.match(bio, /href="\/static\/assets\/Rahul_Kejriwal_v2\.1\.pdf"/);
+  assert.match(resumePreview, /<meta name="robots" content="noindex">/);
+  assert.match(resumePreview, /<h1>Test Owner<\/h1>[\s\S]*<h2 id="resume-experience">Experience<\/h2>[\s\S]*<h2 id="resume-education">Education<\/h2>/);
+  assert.match(resumePreview, /Scientist II<\/h3>[\s\S]*Started Sep 2020[\s\S]*Jul 2018 – Aug 2020/);
+  assert.match(resumePreview, /<details class="resume-preview-earlier">\s*<summary>Earlier highlights<\/summary>/);
+  assert.doesNotMatch(resumePreview, /Available upon request/);
   assert.match(projects, /href="\/projects\/"[^>]*aria-current="page"/);
   assert.match(projects, /<img class="project-art" src="\/static\/assets\/example\.png" alt=""\s+fetchpriority="high" decoding="async">/);
   assert.match(projects, /<img class="project-art" src="\/static\/assets\/later\.png" alt=""\s+loading="lazy" decoding="async">/);
