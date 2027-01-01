@@ -1,0 +1,160 @@
+---
+layout: section
+title: Résumé preview
+permalink: /bio/preview/
+navigation: bio
+robots: noindex
+previous_role_end: Aug 2020
+latest_role:
+  - position: Data & Applied Scientist II
+    company: Microsoft IDC, Hyderabad
+    startDate: Sep 2020
+    highlights:
+      - Improved neural machine translation and transliteration for low-resource Indic languages.
+      - Expanded language support and contributed to Microsoft Research’s LITMUS project for multilingual NLP evaluation.
+---
+
+{% assign resume = site.data.bio %}
+{% assign linkedin = resume.basics.profiles | where: "network", "linkedin" | first %}
+{% assign experience = page.latest_role | concat: resume.work | concat: resume.internships %}
+{% assign university = resume.education | first %}
+
+<div class="resume-preview">
+  <header class="resume-preview-hero">
+    <span class="resume-preview-kicker">RÉSUMÉ</span>
+    <h1>{{ resume.basics.name | escape }}</h1>
+    <p>{{ resume.basics.label | escape }} focused on machine translation and natural language processing.</p>
+    <div class="resume-preview-actions">
+      <a class="resume-preview-download" href="{{ '/static/assets/Rahul_Kejriwal_v2.1.pdf' | relative_url }}" download>
+        <i class="download icon" aria-hidden="true"></i> Download résumé (PDF)
+      </a>
+      {% if resume.basics.email or linkedin.url %}
+      <div class="resume-preview-contact">
+        {% if resume.basics.email %}<a href="mailto:{{ resume.basics.email | escape }}">Email</a>{% endif %}
+        {% if linkedin.url %}<a href="{{ linkedin.url | escape }}">LinkedIn</a>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="resume-preview-grid">
+    <section class="resume-preview-experience" aria-labelledby="resume-experience">
+      <h2 id="resume-experience">Experience</h2>
+      {% for entry in experience %}
+      {% case entry.position %}
+        {% when "Research Engineering Intern" %}{% assign featured = "1,3" | split: "," %}
+        {% when "Web Development Intern" %}{% assign featured = "2,4" | split: "," %}
+        {% when "Software Engineering Intern" %}{% assign featured = "0,3" | split: "," %}
+        {% else %}{% assign featured = "0,1" | split: "," %}
+      {% endcase %}
+      <article class="resume-preview-entry">
+        <div class="resume-preview-entry-header">
+          <div>
+            <h3>{{ entry.position | escape }}</h3>
+            <p>{{ entry.company | escape }}</p>
+          </div>
+          <p class="resume-preview-date">
+            {% if entry == resume.work.first and entry.endDate == "Present" %}
+              {{ entry.startDate | escape }} – {{ page.previous_role_end | escape }}
+            {% elsif entry.endDate %}
+              {{ entry.startDate | escape }} – {{ entry.endDate | escape }}
+            {% else %}
+              Started {{ entry.startDate | escape }}
+            {% endif %}
+          </p>
+        </div>
+        {% if entry.highlights.size > 0 %}
+        <ul>
+          {% for index in featured %}
+            {% assign i = index | plus: 0 %}
+            {% if entry.highlights[i] %}
+              <li>{% if entry == resume.work.first and entry.endDate == "Present" %}{{ entry.highlights[i] | replace_first: "Working in", "Worked in" }}{% else %}{{ entry.highlights[i] }}{% endif %}</li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        {% if entry.highlights.size > featured.size %}
+        <details>
+          <summary>More about this role</summary>
+          <ul>
+            {% for highlight in entry.highlights %}
+              {% assign index = forloop.index0 | append: "" %}
+              {% unless featured contains index %}<li>{{ highlight }}</li>{% endunless %}
+            {% endfor %}
+          </ul>
+        </details>
+        {% endif %}
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+
+    <div class="resume-preview-sidebar">
+      <section aria-labelledby="resume-education">
+        <h2 id="resume-education">Education</h2>
+        <h3>{{ university.institution | replace: "  ", " " | escape }}</h3>
+        <p>{{ university.studyType | escape }} in {{ university.area | escape }}</p>
+        <p class="resume-preview-date">{{ university.startDate | date: "%Y" }} – {{ university.endDate | date: "%Y" }}</p>
+        {% for score in university.scores %}<p><strong>{{ score[0] | escape }}:</strong> {{ score[1] | escape }}</p>{% endfor %}
+      </section>
+
+      <section aria-labelledby="resume-awards">
+        <h2 id="resume-awards">Selected awards</h2>
+        {% for award in resume.awards %}
+        <div class="resume-preview-award">
+          <h3>{{ award.title | escape }}</h3>
+          <p class="resume-preview-date">{% if award.awarder %}{{ award.awarder | escape }} · {% endif %}{{ award.date | escape }}</p>
+          {% if award.awarder %}
+            <p>{{ award.summary | split: "<br><br>" | first }}</p>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </section>
+
+      <section aria-labelledby="resume-skills">
+        <h2 id="resume-skills">Skills</h2>
+        <dl>
+          {% for skill in resume.skills %}
+            {% assign keywords = skill.keywords | where_exp: "keyword", "keyword != '...'" %}
+            <dt>{{ skill.name | escape }}</dt>
+            <dd>
+              <ul class="resume-preview-pills">
+                {% for keyword in keywords %}<li>{{ keyword | escape }}</li>{% endfor %}
+              </ul>
+            </dd>
+          {% endfor %}
+        </dl>
+      </section>
+    </div>
+  </div>
+
+  <details class="resume-preview-earlier">
+    <summary>Earlier highlights</summary>
+    <div class="resume-preview-earlier-content">
+      <div>
+        <h3>Leadership and volunteering</h3>
+        <ul>
+          {% for entry in resume.pors %}
+          <li><strong>{{ entry.position | escape }}</strong> · {{ entry.company | escape }}</li>
+          {% endfor %}
+          {% for entry in resume.volunteer %}
+          <li><strong>{{ entry.position | escape }}</strong> · {{ entry.organization | escape }}. {{ entry.summary | escape }}</li>
+          {% endfor %}
+        </ul>
+        {% for school in resume.education offset:1 %}
+          <h3>{{ school.institution | escape }}</h3>
+          <p>{% for score in school.scores %}{{ score[0] | escape }}: {{ score[1] | escape }}{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+        {% endfor %}
+      </div>
+      <div>
+        <h3>Coursework</h3>
+        <dl>
+          {% for group in resume.courses %}
+          <dt>{{ group[0] | escape }}</dt>
+          <dd>{{ group[1] | join: ", " | escape }}</dd>
+          {% endfor %}
+        </dl>
+        <p>* Theory and lab course</p>
+      </div>
+    </div>
+  </details>
+</div>
