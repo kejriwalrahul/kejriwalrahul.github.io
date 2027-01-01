@@ -1,6 +1,6 @@
 [
   {
-    "image": "static/assets/processor.jpg",
+    "image": "static/assets/projects/processor.webp",
     "title": "3 Stage Pipeline",
     "area": "Systems & Hardware",
     "projecturl": "https://github.com/kejriwalrahul/3-Stage-Pipeline",
@@ -12,7 +12,7 @@
     "summary": "16-bit **3-Stage Pipeline processor** implemented in Verilog"
   },
   {
-    "image": "static/assets/spellcheck.png",
+    "image": "static/assets/projects/spellcheck.webp",
     "title": "Spell Check",
     "area": "AI & Natural Language",
     "projecturl": "https://github.com/kejriwalrahul/Spell-Check",
@@ -24,7 +24,7 @@
     "summary": "**Noisy-channel based models** for word, phrase and sentence level Spell Checking and Correction"
   },
   {
-    "image": "static/assets/wordsinbio.jpg",
+    "image": "static/assets/projects/wordsinbio.webp",
     "title": "Words in Biology",
     "area": "AI & Natural Language",
     "projecturl": "https://github.com/kejriwalrahul/Words-in-Biology",
@@ -36,7 +36,7 @@
     "summary": "Exploration of **unsupervised word segmentation** techniques and application towards **protein classification**"
   },
   {
-    "image": "static/assets/astar.gif",
+    "image": "static/assets/projects/astar.webp",
     "title": "A* Visualization",
     "area": "AI & Natural Language",
     "projecturl": "http://kejriwalrahul.github.io/A-Star-Visualization/",
@@ -50,7 +50,7 @@
     "summary": "Project that shows execution paths for **A-Star Search** algorithm and compares with **Greedy BFS and Djikstra**"
   },
   {
-    "image": "static/assets/VIS.png",
+    "image": "static/assets/projects/VIS.webp",
     "title": "D3.js Data Visualization Demo",
     "area": "Web & Visualization",
     "projecturl": "https://kejriwalrahul.github.io/d3js-Visualization-Demo/",
@@ -64,7 +64,7 @@
     "summary": "Analysis of data sets from data.gov.in on **Indian Literacy Rates** and **Per Capita Net State Domestic Product** from 2011 census"
   },
   {
-    "image": "static/assets/trafficleak3.jpg",
+    "image": "static/assets/projects/trafficleak3.webp",
     "title": "DHE-1",
     "area": "Security",
     "projecturl": "https://github.com/kejriwalrahul/FHE-1",
@@ -76,7 +76,7 @@
     "summary": "DHE-1 is a **hybrid SPN-Feistel symmetric cipher** using dynamic round structure"
   },
   {
-    "image": "static/assets/life.gif",
+    "image": "static/assets/projects/life.webp",
     "title": "Game of Life",
     "area": "Web & Visualization",
     "projecturl": "https://kejriwalrahul.github.io/GameOfLife/",
@@ -88,7 +88,7 @@
     "summary": "A simple JS implementation of **Conway's Game of Life**"
   },
   {
-    "image": "static/assets/network2.jpg",
+    "image": "static/assets/projects/network2.webp",
     "title": "Go-Back-N Simulation",
     "area": "Networks",
     "projecturl": "https://github.com/kejriwalrahul/Go-Back-N-Simulator",
@@ -100,7 +100,7 @@
     "summary": "Simulates the **Go-Back-N protocol** used in Data Link & Transport layer of OSI model"
   },
   {
-    "image": "static/assets/lib.jpg",
+    "image": "static/assets/projects/lib.webp",
     "title": "Library Management System",
     "area": "Web & Visualization",
     "projecturl": "https://github.com/kejriwalrahul/Library-Management-System",
@@ -113,7 +113,7 @@
     "summary": "A simple **MEAN stack app** demo"
   },
   {
-    "image": "static/assets/space2.jpg",
+    "image": "static/assets/projects/space2.webp",
     "title": "LunarOrbit",
     "area": "Web & Visualization",
     "projecturl": "https://kejriwalrahul.github.io/LunarOrbit/",
@@ -125,7 +125,7 @@
     "summary": "Simple **CSS based animation** for satellites orbiting moon"
   },
   {
-    "image": "static/assets/compiler.jpg",
+    "image": "static/assets/projects/compiler.webp",
     "title": "MacroJava Compiler",
     "area": "Programming Languages & Compilers",
     "projecturl": "https://github.com/kejriwalrahul/minijava-compiler",
@@ -139,7 +139,7 @@
     "summary": "Compiles **MacroJava to MIPS assembly** by performing multiple passes on the parse tree"
   },
   {
-    "image": "static/assets/obfuscation.png",
+    "image": "static/assets/projects/obfuscation.webp",
     "title": "C Obfuscator",
     "area": "Programming Languages & Compilers",
     "projecturl": "https://github.com/kejriwalrahul/C-Obfuscator",
@@ -154,7 +154,7 @@
     "summary": "Compiles **C to C♭** by performing multiple passes on the parse tree to **obfuscate the code**"
   },
   {
-    "image": "static/assets/network2.jpg",
+    "image": "static/assets/projects/network2.webp",
     "title": "OSPF Routing Simulation",
     "area": "Networks",
     "projecturl": "https://github.com/kejriwalrahul/OSPF-Routing-Simulation",
@@ -178,7 +178,7 @@
     "summary": "Othello bot using **Alpha-Beta pruning** and **SSS\\*** algorithms on top of the Desdemona framework"
   },
   {
-    "image": "static/assets/processor.jpg",
+    "image": "static/assets/projects/processor.webp",
     "title": "Processor-Simulator",
     "area": "Systems & Hardware",
     "projecturl": "https://github.com/kejriwalrahul/Processor-Simulator",
@@ -190,7 +190,7 @@
     "summary": "C++ based simulator for different **processor designs**"
   },
   {
-    "image": "static/assets/office2.jpg",
+    "image": "static/assets/projects/office2.webp",
     "title": "RealOffice",
     "area": "Web & Visualization",
     "projecturl": "https://github.com/kejriwalrahul/RealOffice",
@@ -205,7 +205,7 @@
     "summary": "Web App to **digitize office workflows**"
   },
   {
-    "image": "static/assets/regex.png",
+    "image": "static/assets/projects/regex.webp",
     "title": "Regular Expression Matching",
     "area": "Programming Languages & Compilers",
     "projecturl": "https://github.com/kejriwalrahul/Regular-Expression-Matching",
@@ -217,7 +217,7 @@
     "summary": "Implementation of **regex string matching** algorithm"
   },
   {
-    "image": "static/assets/shell.png",
+    "image": "static/assets/projects/shell.webp",
     "title": "Shell",
     "area": "Systems & Hardware",
     "projecturl": "https://github.com/kejriwalrahul/Shell",
@@ -229,7 +229,7 @@
     "summary": "A simplistic **shell implementation**"
   },
   {
-    "image": "static/assets/network2.jpg",
+    "image": "static/assets/projects/network2.webp",
     "title": "Slotted Aloha Simulation",
     "area": "Networks",
     "projecturl": "https://github.com/kejriwalrahul/Slotted-Aloha-Simulator",
@@ -241,7 +241,7 @@
     "summary": "Simulates the **Slotted Aloha protocol** used in MAC layer of OSI model"
   },
   {
-    "image": "static/assets/trafficleak3.jpg",
+    "image": "static/assets/projects/trafficleak3.webp",
     "title": "TrafficLeak",
     "area": "Security",
     "projecturl": "https://github.com/kejriwalrahul/TrafficLeak",
@@ -255,7 +255,7 @@
     "summary": "**Side Channel Attack** on Encryted Web Traffic"
   },
   {
-    "image": "static/assets/tsp.jpg",
+    "image": "static/assets/projects/tsp.webp",
     "title": "TSP",
     "area": "AI & Natural Language",
     "projecturl": "https://github.com/kejriwalrahul/TSP",

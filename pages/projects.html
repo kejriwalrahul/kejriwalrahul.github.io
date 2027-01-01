@@ -7,30 +7,33 @@ navigation: projects
 <div style="padding-top: 20px" class="ui container ">
   <h1 class="visually-hidden">Projects</h1>
   {% assign project_pages = site.data.projects | where_exp: "project", "project.draft != true" | sort: "date" | reverse %}
-  <nav class="project-areas" aria-label="Project areas">
-    {% for area in site.data.site.project-areas %}
-      {% assign area_projects = project_pages | where: "area", area %}
-      {% if area_projects.size > 0 %}
-      <a href="#{{ area | slugify }}">{{ area | escape }}</a>
-      {% endif %}
-    {% endfor %}
-  </nav>
+  <div class="project-areas-bar" data-area-nav>
+    <nav class="project-areas" aria-label="Project areas">
+      {% for area in site.data.site.project-areas %}
+        {% assign area_projects = project_pages | where: "area", area %}
+        {% if area_projects.size > 0 %}
+        <a href="#{{ area | slugify }}">{{ area | escape }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </div>
+  {% assign rendered_areas = 0 %}
   {% for area in site.data.site.project-areas %}
   {% assign area_projects = project_pages | where: "area", area %}
   {% if area_projects.size > 0 %}
+  {% assign rendered_areas = rendered_areas | plus: 1 %}
   <section class="project-area" id="{{ area | slugify }}" aria-labelledby="{{ area | slugify }}-heading">
     <h2 class="ui header" id="{{ area | slugify }}-heading">
       {{ area | escape }} <span class="project-count">({{ area_projects.size }} {% if area_projects.size == 1 %}project{% else %}projects{% endif %})</span>
     </h2>
     <div class="ui stackable three cards">
     {% for project in area_projects %}
-      <a class="card project-card" href="{{ project.projecturl | relative_url }}" style="
-          overflow: hidden;
-          background-image: url('{{ site.baseurl }}/{{ project.image }}');
-          background-repeat: no-repeat;
-          background-position: left center;
-          background-size: cover;
-          box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)" target="_blank" rel="noopener noreferrer">
+      <a class="card project-card" href="{{ project.projecturl | relative_url }}" target="_blank" rel="noopener noreferrer">
+        {% if project.image %}
+        {% comment %} Only the first row of the first section is visible on load. {% endcomment %}
+        <img class="project-art" src="{{ site.baseurl }}/{{ project.image }}" alt=""
+          {% if rendered_areas == 1 and forloop.index <= 3 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+        {% endif %}
         <div class="image project-image" aria-hidden="true"></div>
         <div class="content project-content">
           <span class="header">
@@ -64,3 +67,5 @@ navigation: projects
   {% endif %}
   {% endfor %}
 </div>
+
+<script src="{{ site.baseurl }}/static/js/project-areas.js" defer></script>

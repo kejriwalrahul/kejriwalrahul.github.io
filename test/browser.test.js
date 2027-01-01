@@ -97,6 +97,34 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       check(firstCard.matches(':focus-visible') && parseFloat(win.getComputedStyle(firstCard).outlineWidth) >= 3,
         'project card keyboard focus is not visible');
       firstCard.blur();
+      const art = firstCard.querySelector('.project-art');
+      check(art.complete && art.naturalWidth > 0 && art.getAttribute('src').includes('/static/assets/'),
+        'first project image did not load');
+      const rowCards = [...doc.querySelectorAll('.project-area:first-of-type .project-card')].slice(0, 2)
+        .map((card) => card.getBoundingClientRect().top);
+      const columns = width <= 600 ? 1 : width < 992 ? 2 : 3;
+      check((Math.abs(rowCards[0] - rowCards[1]) < 1) === (columns > 1),
+        'projects should use ' + columns + ' column(s) at ' + width + 'px');
+      const areaBar = doc.querySelector('[data-area-nav]');
+      if (width <= 600) {
+        check(areaBar.querySelector('a').getAttribute('aria-current') === 'location',
+          'first project area is not highlighted on load');
+        const securityChip = areaBar.querySelector('a[href="#security"]');
+        securityChip.click();
+        check(securityChip.getAttribute('aria-current') === 'location' && win.location.hash === '#security',
+          'tapped project area is not highlighted');
+        const heading = doc.querySelector('#security h2');
+        const gap = () => heading.getBoundingClientRect().top - areaBar.getBoundingClientRect().bottom;
+        for (let i = 0, last = NaN; i < 60 && (gap() !== last || gap() < 0 || gap() > 16); i++) {
+          last = gap();
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+        check(gap() >= 0 && gap() <= 16, 'project area heading is not just below the sticky bar: ' + gap());
+        check(areaBar.classList.contains('is-stuck'), 'sticky project area bar is not marked stuck');
+        win.scrollTo(0, 0);
+      } else {
+        check(win.getComputedStyle(areaBar).position === 'static', 'project areas should only stick on phones');
+      }
       if (width === 1280) {
         const cards = [...doc.querySelectorAll('.project-area:first-of-type .project-card')];
         for (const row of [cards.slice(0, 3), cards.slice(3, 5)]) {
@@ -204,7 +232,7 @@ test('navigation, dark mode and responsive layouts work in a browser', async (t)
       win = await navigate(doc.querySelector('a[href="/projects/"]'));
       doc = win.document;
       fits(win, 'projects');
-      check(doc.querySelector('.ui.cards > .card').style.backgroundImage.includes('/static/assets/'),
+      check(doc.querySelector('.project-card .project-art').getAttribute('src').includes('/static/assets/'),
         'project image does not use the static asset path');
       check(doc.documentElement.dataset.theme === 'dark', 'theme did not persist across navigation');
       checkCardContrast(win, true);

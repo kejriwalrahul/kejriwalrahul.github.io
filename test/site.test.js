@@ -37,7 +37,9 @@ test('home, resume and project pages render their data', (t) => {
       projecturl: 'https://example.com/project', date: '2020-01-02', demo: true, labels: ['Example'],
       summary: 'A **highlighted** project & example' },
     { title: 'Hidden draft', area: 'Web & Visualization', projecturl: 'https://example.com/draft',
-      date: '2020-01-03', draft: true }
+      date: '2020-01-03', draft: true },
+    { title: 'Later section project', area: 'Networks', image: 'static/assets/later.png',
+      projecturl: 'https://example.com/later', date: '2020-01-04' }
   ];
   fs.writeFileSync(projectPath, JSON.stringify(fixtures));
   fs.mkdirSync(path.join(source, 'projects'));
@@ -88,7 +90,10 @@ test('home, resume and project pages render their data', (t) => {
   assert.match(bio, /href="\/bio\/"[^>]*aria-current="page"/);
   assert.match(bio, /href="\/static\/assets\/Rahul_Kejriwal_v2\.1\.pdf"/);
   assert.match(projects, /href="\/projects\/"[^>]*aria-current="page"/);
-  assert.match(projects, /background-image: url\('\/static\/assets\/example\.png'\)/);
+  assert.match(projects, /<img class="project-art" src="\/static\/assets\/example\.png" alt=""\s+fetchpriority="high" decoding="async">/);
+  assert.match(projects, /<img class="project-art" src="\/static\/assets\/later\.png" alt=""\s+loading="lazy" decoding="async">/);
+  assert.equal((projects.match(/class="project-art"/g) || []).length, 2);
+  assert.doesNotMatch(projects, /background-image/);
   assert.doesNotMatch(project, /aria-current="page"/);
   assert.match(project, /href="\/projects\/" class="[^"]*\bactive\b/);
   assert.match(projects, /href="https:\/\/example\.com\/project"/);
@@ -101,16 +106,18 @@ test('home, resume and project pages render their data', (t) => {
   assert.match(projects, /Live-Demo/);
   assert.match(projects, /A <strong>highlighted<\/strong> project &amp; example/);
   assert.match(projects, />Example<\/div>/);
+  assert.match(projects, /<div class="project-areas-bar" data-area-nav>\s*<nav class="project-areas" aria-label="Project areas">/);
   assert.match(projects, /<a href="#systems-hardware">Systems &amp; Hardware<\/a>/);
   assert.match(projects, /<section class="project-area" id="systems-hardware"/);
   assert.match(projects, /class="project-count">\(2 projects\)/);
-  assert.equal((projects.match(/opens in a new tab/g) || []).length, 2);
+  assert.equal((projects.match(/opens in a new tab/g) || []).length, 3);
   assert.doesNotMatch(projects, /web-visualization/);
 
   build('--baseurl', '/portfolio');
   const prefixedProjects = fs.readFileSync(path.join(destination, 'projects/index.html'), 'utf8');
   assert.match(prefixedProjects, /href="\/portfolio\/projects\/internal\.html"/);
   assert.match(prefixedProjects, /href="https:\/\/example\.com\/project"/);
+  assert.match(prefixedProjects, /<script src="\/portfolio\/static\/js\/project-areas\.js" defer><\/script>/);
   assert.match(prefixedProjects, /href="\/artifacts\/" class="item">Artifacts<\/a>/);
   const prefixedMissing = fs.readFileSync(path.join(destination, '404.html'), 'utf8');
   assert.match(prefixedMissing, /href="\/portfolio\/">home<\/a>/);

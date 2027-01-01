@@ -28,6 +28,8 @@ this setup was added. Update the gem and lockfile together when upgrading.
 - `_data/site.yml`: page title, résumé label and syntax-highlighting theme.
 - `_data/projects.json`: project card titles, links, images and other metadata.
 - `static/assets/`: portraits, project images and downloadable résumé PDFs.
+  Project card images live in `static/assets/projects/` as WebP files no
+  larger than about 720×640 pixels, which stays sharp on high-density screens.
 - `_config.yml`: Jekyll build options and site URL/base path.
 - `_includes/` and `_layouts/`: page presentation.
 - `pages/`: page-specific markup, with permalinks preserving the site's URLs.
